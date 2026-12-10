@@ -8,7 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_03qk2"]
 script = ExtResource("2_03qk2")
-amount = 9999999999
+amount = 3
 metadata/_custom_type_script = "uid://ccso1xnryn254"
 
 [resource]
