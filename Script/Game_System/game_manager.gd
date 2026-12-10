@@ -111,6 +111,9 @@ func start_new_run() -> void:
 
 	PlayerHandler.inventory_data.clear_inventory()
 	
+	if PlayerHandler.inventory_data and PlayerHandler.inventory_data.weapon_slot:
+		PlayerHandler.inventory_data.weapon_slot = PlayerHandler.inventory_data.weapon_slot.create_instance()
+	
 	if room_pool_manager == null:
 		room_pool_manager = RoomPoolManager.new()
 	room_pool_manager.generate_run_pool(max_floor)

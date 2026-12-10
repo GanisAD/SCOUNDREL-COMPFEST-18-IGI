@@ -246,7 +246,7 @@ func _process_weapon_durability() -> void:
 	if not current_weapon:
 		return
 		
-	var is_broken := current_weapon.increment_durability(1)
+	var is_broken := current_weapon.decrement_durability(1)
 	print("Weapon '%s' durability: %d/%d" % [
 		current_weapon.name, 
 		current_weapon.current_durability, 

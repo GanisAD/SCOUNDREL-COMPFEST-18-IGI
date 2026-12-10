@@ -40,7 +40,7 @@ func _init() -> void:
 ## Mengembalikan WeaponData lama jika ada (bermanfaat untuk mekanisme swap/tukar senjata).
 func equip_weapon(new_weapon: WeaponData) -> WeaponData:
 	var old_weapon: WeaponData = weapon_slot
-	weapon_slot = new_weapon
+	weapon_slot = new_weapon.create_instance()
 	
 	inventory_updated.emit()
 	print("Inventory: Senjata dipasang -> ", new_weapon.name if new_weapon else "Kosong")

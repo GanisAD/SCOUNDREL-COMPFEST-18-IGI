@@ -31,7 +31,7 @@ func _ready() -> void:
 	if ph and ph.inventory_data:
 		battle_ui.initialize_inventory(ph.inventory_data)
 	
-	battle_stats.set_health(battle_stats.max_health)
+	battle_stats.set_health(GameManager.player_hp)
 	battle_stats.set_mana(battle_stats.max_mana)
 	battle_stats.stats_changed.connect(_on_player_stats_changed.bind(battle_stats))
 
