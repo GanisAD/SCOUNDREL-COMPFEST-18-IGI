@@ -27,6 +27,7 @@ var drag_offset: Vector2 = Vector2.ZERO
 @onready var name_label: Label = $NameLabel
 @onready var description_label: RichTextLabel = $DescriptionLabel
 @onready var icon_rect: TextureRect = $IconRect
+@onready var card_frame: TextureRect = $CardFrame
 @onready var drop_point_detector: Area2D = $DropPointDetector
 @onready var card_state_machine: CardStateMachine = $CardStateMachine
 
@@ -68,6 +69,8 @@ func _update_ui() -> void:
 	
 	if card.icon:
 		icon_rect.texture = card.icon
+	if card.frame:
+		card_frame.texture = card.frame
 
 # ========================================================
 # MECHANISM: ROUTING INPUT KE STATE MACHINE

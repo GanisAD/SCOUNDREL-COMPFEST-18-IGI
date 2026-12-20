@@ -93,16 +93,28 @@ texture = ExtResource("10_ke45g")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="DurabilityLabel" type="Label" parent="CanvasLayer/WeaponSlotUI" unique_id=769576814]
+[node name="DurabilityBar" type="ProgressBar" parent="CanvasLayer/WeaponSlotUI" unique_id=769576814]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.047000002
 anchor_bottom = 0.163
-offset_left = 254.0
-offset_top = 19.0
-offset_right = 331.119
-offset_bottom = 83.017
-text = "0/3"
-label_settings = SubResource("LabelSettings_cip7p")
+offset_left = 195.0
+offset_top = 36.0
+offset_right = 375.0
+offset_bottom = 68.0
+max_value = 3.0
+step = 1.0
+show_percentage = false
+
+[node name="DurabilityText" type="Label" parent="CanvasLayer/WeaponSlotUI/DurabilityBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1985372180 instance=ExtResource("9_cip7p")]

@@ -24,7 +24,12 @@ func _set_current_durability(value: int) -> void:
 	current_durability = clampi(value, 0, max_durability)
 	durability_changed.emit(current_durability, max_durability)
 
+func create_instance() -> WeaponData:
+	var instance := self.duplicate() as WeaponData
+	instance.current_durability = instance.max_durability
+	return instance
+
 ## Menambah keausan senjata. Mengembalikan true jika senjata sudah mencapai batas maksimal (rusak).
-func increment_durability(amount: int = 1) -> bool:
-	self.current_durability += amount
-	return current_durability >= max_durability
+func decrement_durability(amount: int = 1) -> bool:
+	self.current_durability -= amount
+	return current_durability <= 0
