@@ -256,7 +256,8 @@ offset_bottom = 1082.0
 
 [node name="AudioManager" type="Node" parent="." unique_id=1514159376]
 script = ExtResource("13_0q1xu")
-sfx_card_draw = ExtResource("14_0q1xu")
+sfx_card_drag_start = ExtResource("14_0q1xu")
+sfx_card_draw = ExtResource("14_oypbx")
 sfx_card_discard = ExtResource("14_oypbx")
 sfx_turn_player_start = ExtResource("16_ix4ye")
 sfx_turn_enemy_start = ExtResource("16_ix4ye")

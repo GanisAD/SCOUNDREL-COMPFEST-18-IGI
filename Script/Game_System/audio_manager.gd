@@ -18,10 +18,6 @@ extends Node
 ##@export var sfx_card_hover: AudioStream
 ## Suara saat kartu mulai ditarik (drag).
 @export var sfx_card_drag_start: AudioStream
-## Suara saat tarikan kartu dibatalkan / dilepas tanpa target.
-@export var sfx_card_drag_cancel: AudioStream
-## Suara saat kartu berhasil dimainkan di battlefield.
-@export var sfx_card_played: AudioStream
 ## Suara saat kartu ditarik dari deck ke tangan.
 @export var sfx_card_draw: AudioStream
 ## Suara saat kartu dibuang ke discard pile.
@@ -67,8 +63,6 @@ extends Node
 @export var sfx_golem_atk_1: AudioStream
 ## Suara serangan Golem variasi 2.
 @export var sfx_golem_atk_2: AudioStream
-## Suara Golem saat menerima damage.
-@export var sfx_golem_hurt: AudioStream
 ## Suara Golem saat dikalahkan.
 @export var sfx_golem_defeat: AudioStream
 
@@ -126,7 +120,6 @@ func _connect_event_bus() -> void:
 		
 	##Events.card_hovered.connect(func(_card_ui): play_sfx(sfx_card_hover, randf_range(0.95, 1.05)))
 	Events.card_drag_started.connect(func(_card_ui): play_sfx(sfx_card_drag_start))
-	Events.card_drag_ended.connect(func(_card_ui): play_sfx(sfx_card_drag_cancel))
 	Events.card_played.connect(_on_card_played)
 	Events.card_drawn.connect(func(): play_sfx(sfx_card_draw, randf_range(0.95, 1.05)))
 	Events.card_discarded.connect(func(): play_sfx(sfx_card_discard, randf_range(0.95, 1.05)))
@@ -169,9 +162,7 @@ func _connect_event_bus() -> void:
 		var attack_stream: AudioStream = sfx_golem_atk_1 if randi() % 2 == 0 else sfx_golem_atk_2
 		play_sfx(attack_stream, randf_range(golem_attack_pitch_min, golem_attack_pitch_max))
 	)
-	Events.golem_hurt.connect(func(_golem: Enemy):
-		play_sfx(sfx_golem_hurt, randf_range(golem_hurt_pitch_min, golem_hurt_pitch_max))
-	)
+	
 	Events.golem_defeated.connect(func(_golem: Enemy):
 		play_sfx(sfx_golem_defeat, golem_defeat_pitch)
 	)
@@ -239,8 +230,6 @@ func stop_bgm(fade_time: float = 1.0) -> void:
 
 func _on_card_played(card: Card) -> void:
 	if not card:
-		if sfx_card_played:
-			play_sfx(sfx_card_played)
 		return
 
 	# 1. Prioritas Utama: Suara khusus per kartu jika disetel di Resource Card
@@ -275,12 +264,6 @@ func _on_card_played(card: Card) -> void:
 		Card.Type.SKILL, Card.Type.POWER:
 			if sfx_potion:
 				play_sfx(sfx_potion, randf_range(0.95, 1.05))
-			elif sfx_card_played:
-				play_sfx(sfx_card_played)
-
-		_:
-			if sfx_card_played:
-				play_sfx(sfx_card_played)
 
 func _on_player_died() -> void:
 	# 1. Hentikan BGM internal AudioManager
