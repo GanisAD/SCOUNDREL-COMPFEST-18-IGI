@@ -4,7 +4,7 @@ class_name Door
 extends Control
 
 ## Dipancarkan saat pintu diklik oleh pemain untuk memasuki ruangan.
-signal door_selected(room_data: RoomData, index: int)
+signal door_selected(room_data: RoomInstance, index: int)
 
 enum State { LOCKED, AVAILABLE, DISABLED }
 
@@ -12,7 +12,7 @@ enum State { LOCKED, AVAILABLE, DISABLED }
 @onready var icon_frame : TextureRect = $IconFrame
 
 var current_state: State = State.AVAILABLE
-var assigned_room_data: RoomData
+var assigned_room_data: RoomInstance
 var door_index: int = 0
 
 func _ready() -> void:
@@ -23,17 +23,17 @@ func _ready() -> void:
 	
 	# generate_random_room()
 
-func set_room_data(data: RoomData) -> void:
+func set_room_data(data: RoomInstance) -> void:
 	assigned_room_data = data
 	update_visual()
 
-func generate_random_room() -> RoomData:
+func generate_random_room() -> RoomInstance:
 	if possible_rooms.is_empty():
-		return
+		return null
 	
-	assigned_room_data = possible_rooms.pick_random()
+	assigned_room_data = RoomInstance.new(possible_rooms.pick_random())
 	update_visual()
-	return assigned_room_data;
+	return assigned_room_data
 
 func set_door_state(new_state: State) -> void:
 	current_state = new_state
@@ -60,8 +60,8 @@ func _on_mouse_exited() -> void:
 
 
 func update_visual() -> void:
-	if icon_frame and assigned_room_data:
-		icon_frame.texture = assigned_room_data.room_icon
+	if icon_frame and assigned_room_data and assigned_room_data.base_data:
+		icon_frame.texture = assigned_room_data.base_data.room_icon
 
 func _on_gui_input(event: InputEvent) -> void:
 	if current_state != State.AVAILABLE:

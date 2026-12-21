@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cef83s858hvpf"]
 
-[ext_resource type="PackedScene" path="res://Scene/Components/Entity/Enemy/Enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://cvj7hm7kc6gqc" path="res://Scene/Components/Entity/Enemy/Enemy.tscn" id="1_base"]
+[ext_resource type="Resource" uid="uid://ctyv7o3p8ytxn" path="res://Data/Stats/Enemy/Golem.tres" id="2_3q1av"]
 [ext_resource type="Texture2D" uid="uid://dk4r4yjjso47s" path="res://Resources/Entity/Enemy/golem.png" id="2_a8rdo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_golem"]
@@ -18,20 +19,21 @@ animations = [{
 }]
 
 [node name="Golem" unique_id=1843021416 instance=ExtResource("1_base")]
+stats = ExtResource("2_3q1av")
 
-[node name="CollisionShape2D" parent="." index="0"]
+[node name="CollisionShape2D" parent="." index="0" unique_id=403129662]
 position = Vector2(0, 20)
 shape = SubResource("RectangleShape2D_golem")
 
-[node name="Sprite2D" parent="." index="2"]
+[node name="Sprite2D" parent="." index="2" unique_id=2085467960]
 scale = Vector2(0.155, 0.155)
 sprite_frames = SubResource("SpriteFrames_nouk6")
 animation = &"Idle"
 
-[node name="IntentUI" parent="." index="3"]
+[node name="IntentUI" parent="." index="3" unique_id=337272175]
 offset_top = -340.0
 offset_bottom = -280.0
 
-[node name="StatsUI" parent="." index="4"]
+[node name="StatsUI" parent="." index="4" unique_id=670593045]
 offset_top = 150.0
 offset_bottom = 255.0

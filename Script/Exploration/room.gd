@@ -2,8 +2,8 @@
 class_name Room
 extends Control
 
-## Referensi RoomData aktif yang sedang dimuat di ruangan ini
-var current_room_data: RoomData
+## Referensi RoomInstance aktif yang sedang dimuat di ruangan ini
+var current_room_data: RoomInstance
 @onready var forfeit : Forfeit = $ForfeitButton
 @onready var altar : Altar = $AltarSprite
 @onready var promptPanel : PromptPanel = $PromptPanel
@@ -26,16 +26,21 @@ func _ready() -> void:
 	
 
 ## Dipanggil saat pemain berpindah ke ruangan baru
-func setup_room(room_data: RoomData) -> void:
-	current_room_data = room_data
+func setup_room(room_instance: RoomInstance) -> void:
+	current_room_data = room_instance
 	
-	altar.texture = current_room_data.room_altar
+	if altar and current_room_data.base_data:
+		altar.texture = current_room_data.base_data.room_altar
 
-	# Memicu logika acak isi ruangan berdasarkan tipe ruangan
+	# Memicu logika isi ruangan berdasarkan tipe ruangan
 	if not altar:
 		return
+
+	if current_room_data.is_altar_used:
+		altar.set_altar_state(Altar.State.DISABLED)
+		return
 	
-	match current_room_data.room_type:
+	match current_room_data.base_data.room_type:
 		RoomType.Type.DIAMOND:
 			altar.altar_used.connect(handle_weapon_room)
 		RoomType.Type.HEART:
@@ -45,14 +50,14 @@ func setup_room(room_data: RoomData) -> void:
 		RoomType.Type.SPADE:
 			altar.altar_used.connect(handle_tradeoff_room)
 
-## Mengacak senjata dari possible_item_pool
+## Menampilkan senjata yang sudah dikunci pada RoomInstance
 func handle_weapon_room() -> void:
-	var item_pool = current_room_data.possible_item_pool
-
-	if item_pool.is_empty():
+	if current_room_data == null or current_room_data.is_altar_used:
 		return
-	
-	var chosen_weapon = item_pool.pick_random()
+
+	var chosen_weapon: ItemData = current_room_data.resolved_item
+	if chosen_weapon == null:
+		return
 
 	if PlayerHandler.is_item_duplicate(chosen_weapon):
 		print("Item duplikat: ", chosen_weapon.name)
@@ -63,15 +68,15 @@ func handle_weapon_room() -> void:
 	var prompt = "Apakah anda ingin mengganti senjata menjadi : " + chosen_weapon.name 
 	promptPanel.show_prompt(prompt, chosen_weapon)
 
-## Mengacak potion dari possible_item_pool
+## Menampilkan potion yang sudah dikunci pada RoomInstance
 func handle_potion_room() -> void:
-	var item_pool = current_room_data.possible_item_pool
-	
-	if item_pool.is_empty():
+	if current_room_data == null or current_room_data.is_altar_used:
+		return
+
+	var chosen_potion: ItemData = current_room_data.resolved_item
+	if chosen_potion == null:
 		promptPanel.show_prompt("Room tidak memiliki item, kembali?")
 		return
-		
-	var chosen_potion = item_pool.pick_random()
 
 	# Jika potion juga dibatasi dari duplikasi
 	if PlayerHandler.is_item_duplicate(chosen_potion):
@@ -80,28 +85,27 @@ func handle_potion_room() -> void:
 		return
 
 	# Langsung ambil atau tampilkan konfirmasi sesuai alur game
-	
 	var prompt = "Apakah anda ingin menambah potion : " + chosen_potion.name 
 	promptPanel.show_prompt(prompt, chosen_potion)
 
-## Mengacak musuh dari possible_monster_encounters
+## Menampilkan musuh yang sudah dikunci pada RoomInstance
 func handle_monster_room() -> void:
-	var monster_pool = current_room_data.possible_monster_encounters
-	if not monster_pool.is_empty():
-		var chosen_encounter = monster_pool.pick_random()
-		
+	if current_room_data == null or current_room_data.is_altar_used:
+		return
+
+	var chosen_encounter: EncounterData = current_room_data.resolved_encounter
+	if chosen_encounter != null:
 		print("Player akan bertarung dengan : ", chosen_encounter)
-		
 		promptPanel.show_prompt("Apakah anda yakin akan bertarung melawan monster ini ?", chosen_encounter)
 
 func handle_tradeoff_room() -> void:
-	var item_pool = current_room_data.possible_item_pool
-	
-	if item_pool.is_empty():
+	if current_room_data == null or current_room_data.is_altar_used:
+		return
+
+	var chosen_item: ItemData = current_room_data.resolved_item
+	if chosen_item == null:
 		promptPanel.show_prompt("Room tidak memiliki trade-off, kembali?", null)
 		return
-	
-	var chosen_item = item_pool.pick_random()
 	
 	if PlayerHandler.is_item_duplicate(chosen_item):
 		print("Debuff duplikat: ", chosen_item.name)
@@ -138,7 +142,7 @@ func _on_prompt_yes_confirmed(payload = null) -> void:
 		SceneManager.change_scene(SceneManager.SceneID.EXPLORE)
 		return
 
-	match current_room_data.room_type:
+	match current_room_data.base_data.room_type:
 		RoomType.Type.CLUB:
 			_on_battle_confirmed(payload)
 			return
@@ -150,6 +154,9 @@ func _on_prompt_yes_confirmed(payload = null) -> void:
 func _on_loot_button_pressed(item: ItemData) -> void:
 	# Memanggil sinyal atau langsung ke PlayerHandler
 	PlayerHandler.add_item_to_inventory(item)
+	
+	if current_room_data:
+		current_room_data.is_altar_used = true
 	
 	if altar:
 		altar.set_altar_state(Altar.State.DISABLED)

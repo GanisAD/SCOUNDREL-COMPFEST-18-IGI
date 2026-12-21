@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dyf4igi785lr7" path="res://Script/Exploration/Room/room_data.gd" id="1_ggl66"]
 [ext_resource type="Texture2D" uid="uid://b71d0qgwps8lw" path="res://Resources/Room/altar-spade.png" id="1_we18r"]
-[ext_resource type="Resource" path="res://Data/Debuff/blood_pact.tres" id="2_blood_pact"]
+[ext_resource type="Resource" uid="uid://br3sxs1gb8cc5" path="res://Data/Debuff/blood_pact.tres" id="2_blood_pact"]
 [ext_resource type="Texture2D" uid="uid://so46dhwjig6c" path="res://Resources/Door/Spade.png" id="2_g62la"]
 
 [resource]
