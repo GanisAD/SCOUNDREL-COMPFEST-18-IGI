@@ -64,11 +64,11 @@ func update_hud() -> void:
 			var max_mana_val = stats.max_mana if "max_mana" in stats else 3
 			mana_label.text = "Mana: %d / %d" % [stats.mana, max_mana_val]
 			
-	if strength_label and "strength_stacks" in stats:
-		strength_label.text = "Strength: %d" % stats.strength_stacks
+	if strength_label:
+		strength_label.text = "Strength: %d" % stats.get_status_stacks(&"strength")
 		
-	if weakness_label and "weakened_stacks" in stats:
-		weakness_label.text = "Weakness: %d" % stats.weakened_stacks
+	if weakness_label:
+		weakness_label.text = "Weakness: %d" % stats.get_status_stacks(&"weakened")
 		
 	if charge_label and "charge_stacks" in stats:
 		charge_label.text = "Charge: %d" % stats.charge_stacks

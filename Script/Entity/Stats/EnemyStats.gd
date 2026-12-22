@@ -4,18 +4,6 @@ extends Stats
 # Properti spesifik yang hanya dimiliki oleh musuh
 @export var enemy_name: String = "Unknown Enemy"
 
-@export var strength_stacks: int = 0 : set = set_strength_stacks
-## Jumlah stack Weakened yang dimiliki (Default 0)
-@export var weakened_stacks: int = 0 : set = set_weakened_stacks
-
-func set_strength_stacks(value: int) -> void:
-	strength_stacks = maxi(0, value)
-	stats_changed.emit()
-
-func set_weakened_stacks(value: int) -> void:
-	weakened_stacks = maxi(0, value)
-	stats_changed.emit()
-
 # Scene visual spesifik untuk musuh ini (Inherited Scene dari Enemy.tscn)
 @export var enemy_scene: PackedScene
 
@@ -30,5 +18,6 @@ func create_instance() -> Resource:
 	# Pastikan nilai ini sinkron dengan variabel internal di stats.gd kamu
 	instance.health = max_health 
 	instance.block = 0
+	instance.active_statuses = {}
 	
 	return instance

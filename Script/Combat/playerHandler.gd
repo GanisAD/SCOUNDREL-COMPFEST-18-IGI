@@ -16,6 +16,7 @@ var character_stats: CharacterStats
 var equipped_weapon: WeaponData
 var draw_pile: CardPile 
 var discard_pile: CardPile 
+var _skip_first_turn_tick: bool = false
 
 func _ready() -> void:
 	# PENTING: Daftarkan node ini ke group agar sistem efek kartu musuh
@@ -31,6 +32,7 @@ func start_battle(stats: CharacterStats) -> void:
 	
 	# Menerapkan debuff pasif jika ada di inventory sebelum kartu & pertarungan dimulai
 	apply_active_debuffs(character_stats)
+	_skip_first_turn_tick = true
 	
 	equipped_weapon = get_equipped_weapon()
 	
@@ -61,6 +63,17 @@ func start_turn() -> void:
 	# Mereset status pertahanan (Block) dan Mana pemain 
 	character_stats.block = 0 
 	character_stats.reset_mana() # Asumsi fungsi kustom untuk mereset Mana kembali penuh 
+	
+	# Picu status DoT / peluruhan status di awal giliran pemain sebelum draw kartu
+	if _skip_first_turn_tick:
+		_skip_first_turn_tick = false
+	else:
+		var dot_damage := character_stats.tick_statuses(StatusData.TriggerTiming.TURN_START)
+		if dot_damage > 0:
+			Events.status_dot_triggered.emit(self, &"", dot_damage)
+		if character_stats.health <= 0:
+			Events.player_died.emit()
+			return
 	
 	# Reset perhitungan kartu agar indeks pelepasan kartu (reparenting) tidak bug
 	if hand.get("cards_played_this_turn") != null:

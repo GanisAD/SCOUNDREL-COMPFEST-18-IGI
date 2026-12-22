@@ -15,8 +15,8 @@ static func calculate_damage(base_damage: int, attacker_stats: Resource, receive
 	if attacker_stats:
 		# Ambil nilai stack HANYA JIKA properti tersebut ada di dalam stats, jika tidak anggap 0
 		var chg_stacks: int = attacker_stats.charge_stacks if "charge_stacks" in attacker_stats else 0
-		var str_stacks: int = attacker_stats.strength_stacks if "strength_stacks" in attacker_stats else 0
-		var weak_stacks: int = attacker_stats.weakened_stacks if "weakened_stacks" in attacker_stats else 0
+		var str_stacks: int = attacker_stats.get_status_stacks(&"strength") if attacker_stats.has_method("get_status_stacks") else (attacker_stats.strength_stacks if "strength_stacks" in attacker_stats else 0)
+		var weak_stacks: int = attacker_stats.get_status_stacks(&"weakened") if attacker_stats.has_method("get_status_stacks") else (attacker_stats.weakened_stacks if "weakened_stacks" in attacker_stats else 0)
 
 		modified_damage += (chg_stacks * CHARGE_DAMAGE_PER_STACK)
 		# 1. Kalkulasi Strength

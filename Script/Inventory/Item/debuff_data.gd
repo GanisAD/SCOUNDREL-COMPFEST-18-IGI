@@ -27,8 +27,10 @@ func apply_to_stats(stats: CharacterStats) -> void:
 		if stats.health > stats.max_health:
 			stats.health = stats.max_health
 	
-	# 2. Tambahan Strength stack
-	if strength_bonus != 0:
+	# 2. Tambahan Strength stack melalui sistem status
+	if strength_bonus > 0:
+		stats.apply_status(Stats.STRENGTH_STATUS_RES, strength_bonus)
+	elif strength_bonus < 0:
 		stats.strength_stacks += strength_bonus
 	
 	# 3. Eksekusi effects tambahan jika ada

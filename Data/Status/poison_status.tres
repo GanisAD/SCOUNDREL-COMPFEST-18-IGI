@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Script/Entity/Stats/status_data.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"poison"
+display_name = "Poison"
+type = 1
+trigger_timing = 1
+decay_mode = 1
+deals_damage_on_trigger = true
+bypasses_block = true

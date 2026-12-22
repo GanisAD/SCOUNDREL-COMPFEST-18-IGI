@@ -22,6 +22,41 @@ enum BlockResetType {
 var health: int : set = set_health 
 var block: int : set = set_block 
 var charge_stacks: int = 0 : set = _set_charge_stacks
+var active_statuses: Dictionary = {}
+
+const STRENGTH_STATUS_RES := preload("res://Data/Status/strength_status.tres")
+const WEAKENED_STATUS_RES := preload("res://Data/Status/weakened_status.tres")
+
+var strength_stacks: int :
+	get:
+		return get_status_stacks(&"strength")
+	set(value):
+		set_strength_stacks(value)
+
+var weakened_stacks: int :
+	get:
+		return get_status_stacks(&"weakened")
+	set(value):
+		set_weakened_stacks(value)
+
+func set_strength_stacks(value: int) -> void:
+	_set_status_stacks(STRENGTH_STATUS_RES, value)
+
+func set_weakened_stacks(value: int) -> void:
+	_set_status_stacks(WEAKENED_STATUS_RES, value)
+
+func _set_status_stacks(status_data: StatusData, value: int) -> void:
+	if status_data == null:
+		return
+	var clamped := maxi(0, value)
+	if clamped == 0:
+		remove_status(status_data.id)
+	else:
+		active_statuses[status_data.id] = {
+			"data": status_data,
+			"stacks": clamped
+		}
+		stats_changed.emit()
 
 func set_health(value: int) -> void:
 	health = clamp(value, 0, max_health) 
@@ -65,8 +100,71 @@ func consume_charge() -> void:
 	if charge_stacks > 0:
 		self.charge_stacks = 0
 
+func apply_status(status_data: StatusData, stacks: int) -> void:
+	if status_data == null or stacks <= 0:
+		return
+
+	var status_id := status_data.id
+	if active_statuses.has(status_id):
+		active_statuses[status_id]["stacks"] += stacks
+	else:
+		active_statuses[status_id] = {
+			"data": status_data,
+			"stacks": stacks
+		}
+
+	stats_changed.emit()
+
+func get_status_stacks(status_id: StringName) -> int:
+	if active_statuses.has(status_id):
+		return int(active_statuses[status_id]["stacks"])
+	return 0
+
+func remove_status(status_id: StringName) -> void:
+	if active_statuses.has(status_id):
+		active_statuses.erase(status_id)
+		stats_changed.emit()
+
+func tick_statuses(timing: StatusData.TriggerTiming) -> int:
+	var total_dot_damage := 0
+	var changed := false
+
+	for status_id in active_statuses.keys():
+		var entry: Dictionary = active_statuses[status_id]
+		var data: StatusData = entry.get("data") as StatusData
+		if data == null or data.trigger_timing != timing:
+			continue
+
+		if data.deals_damage_on_trigger:
+			var dmg: int = int(entry.get("stacks", 0))
+			if dmg > 0:
+				if data.bypasses_block:
+					self.health -= dmg
+				else:
+					take_damage(dmg)
+				total_dot_damage += dmg
+				changed = true
+
+		match data.decay_mode:
+			StatusData.DecayMode.DECAY_BY_ONE:
+				entry["stacks"] = int(entry.get("stacks", 0)) - 1
+				if entry["stacks"] <= 0:
+					active_statuses.erase(status_id)
+				changed = true
+			StatusData.DecayMode.CLEAR_ON_TRIGGER:
+				active_statuses.erase(status_id)
+				changed = true
+			StatusData.DecayMode.NONE:
+				pass
+
+	if changed:
+		stats_changed.emit()
+
+	return total_dot_damage
+
 func create_instance() -> Resource:
 	var instance: Stats = self.duplicate()
 	instance.health = max_health
 	instance.block = 0
+	instance.active_statuses = {}
 	return instance

@@ -19,7 +19,7 @@ const DEFAULT_ROOM_PATHS: Dictionary = {
 
 ## Mapping lantai ke daftar RoomData:
 ## Key: int (nomor lantai 1..max_floor)
-## Value: Array[RoomData] (panjang ROOMS_PER_FLOOR)
+## Value: Array[RooomInstance] (panjang ROOMS_PER_FLOOR)
 var floor_rooms_pool: Dictionary = {}
 
 ## Pool kustom per tier / segmen (opsional, untuk level segmentation di masa depan):
