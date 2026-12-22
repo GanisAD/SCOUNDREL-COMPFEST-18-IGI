@@ -87,7 +87,7 @@ func get_floor_rooms(floor_number: int) -> Array[RoomInstance]:
 ## Melakukan reshuffle ruangan yang di-forfeit ke lantai masa depan (future floor).
 ## Menimpa (overwrite) salah satu slot ruangan di lantai target.
 ## Mengembalikan dictionary status hasil reshuffle.
-func reshuffle_room_to_future(room: RoomData, current_floor: int, max_floor: int = DEFAULT_MAX_FLOOR) -> Dictionary:
+func reshuffle_room_to_future(room: RoomInstance, current_floor: int, max_floor: int = DEFAULT_MAX_FLOOR) -> Dictionary:
 	var result := {
 		"success": false,
 		"reason": "",
@@ -114,7 +114,7 @@ func reshuffle_room_to_future(room: RoomData, current_floor: int, max_floor: int
 
 	var target_rooms: Array = floor_rooms_pool[target_floor]
 	var target_slot: int = randi_range(0, target_rooms.size() - 1)
-	var overwritten: RoomData = target_rooms[target_slot]
+	var overwritten: RoomInstance = target_rooms[target_slot]
 
 	# Lakukan penimpaan data (overwrite)
 	target_rooms[target_slot] = room

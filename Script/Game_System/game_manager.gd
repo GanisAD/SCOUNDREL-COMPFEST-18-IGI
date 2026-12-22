@@ -159,24 +159,25 @@ func forfeit_current_room() -> bool:
 	var forfeited_room: RoomInstance = current_room_data
 	if forfeited_room and forfeited_room.base_data and room_pool_manager:
 		if current_floor < max_floor:
-			var reshuffle_result = room_pool_manager.reshuffle_room_to_future(forfeited_room.base_data, current_floor, max_floor)
+			var reshuffle_result = room_pool_manager.reshuffle_room_to_future(forfeited_room, current_floor, max_floor)
 			if reshuffle_result.get("success", false):
 				var target_floor = reshuffle_result["target_floor"]
 				var target_slot = reshuffle_result["target_slot"]
-				var overwritten = reshuffle_result["overwritten_room"]
+				var overwritten: RoomInstance = reshuffle_result["overwritten_room"]
+				var overwritten_data: RoomData = overwritten.base_data if overwritten else null
 				print("GameManager: Room '%s' di-reshuffle dari Lt.%d ke Lt.%d slot %d (menimpa '%s')" % [
 					forfeited_room.base_data.room_name,
 					current_floor,
 					target_floor,
 					target_slot,
-					overwritten.room_name if overwritten else "Empty"
+					overwritten_data.room_name if overwritten_data else "Empty"
 				])
 				Events.room_reshuffled.emit(
 					current_floor,
 					target_floor,
 					target_slot,
 					forfeited_room.base_data,
-					overwritten
+					overwritten_data
 				)
 		else:
 			print("GameManager: Forfeit di lantai maksimum (%d). Ruangan langsung dihapus." % current_floor)
