@@ -162,6 +162,37 @@ func tick_statuses(timing: StatusData.TriggerTiming) -> int:
 
 	return total_dot_damage
 
+func apply_outgoing_damage_modifiers(ctx: DamageContext) -> void:
+	# 1. Iterasi seluruh status aktif berbasis StatusData (jika sudah tersedia)
+	if "active_statuses" in self:
+		for entry in active_statuses.values():
+			if entry.has("data") and entry.data and entry.data.has_method("modify_outgoing_damage"):
+				entry.data.modify_outgoing_damage(ctx, entry.stacks)
+
+	# 2. Fallback transisi legacy (hapus setelah migrasi penuh ke StatusData)
+	if "charge_stacks" in self and charge_stacks > 0:
+		ctx.pre_mult_bonus += float(charge_stacks) * 1.0
+	if not ("active_statuses" in self and active_statuses.has(&"strength")):
+		if "strength_stacks" in self and strength_stacks > 0:
+			ctx.attacker_multipliers.append(1.0 + (strength_stacks * 0.25))
+	if not ("active_statuses" in self and active_statuses.has(&"weakened")):
+		if "weakened_stacks" in self and weakened_stacks > 0:
+			ctx.attacker_multipliers.append(max(0.1, 1.0 - (weakened_stacks * 0.10)))
+
+func apply_incoming_damage_modifiers(ctx: DamageContext) -> void:
+	# 1. Iterasi seluruh status aktif berbasis StatusData (jika sudah tersedia)
+	if "active_statuses" in self:
+		for entry in active_statuses.values():
+			if entry.has("data") and entry.data and entry.data.has_method("modify_incoming_damage"):
+				entry.data.modify_incoming_damage(ctx, entry.stacks)
+
+	# 2. Fallback transisi legacy (hapus setelah migrasi penuh ke StatusData)
+	if not ("active_statuses" in self and active_statuses.has(&"vulnerable")):
+		if "vulnerable_stacks" in self:
+			var vul_stacks: int = int(get("vulnerable_stacks"))
+			if vul_stacks > 0:
+				ctx.receiver_multipliers.append(1.5)
+
 func create_instance() -> Resource:
 	var instance: Stats = self.duplicate()
 	instance.health = max_health

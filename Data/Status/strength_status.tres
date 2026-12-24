@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="StatusData" format=3 uid="uid://cwqlbet4savgj"]
+[gd_resource type="Resource" script_class="StrengthStatusData" format=3 uid="uid://cwqlbet4savgj"]
 
 [ext_resource type="Texture2D" uid="uid://7hahuc2kfap6" path="res://Resources/Card/Icon/strenght wo bg(1).png" id="1_8qfgb"]
-[ext_resource type="Script" uid="uid://dmyimp6senuu0" path="res://Script/Entity/Stats/status_data.gd" id="1_status"]
+[ext_resource type="Script" path="res://Script/Entity/Stats/strength_status_data.gd" id="1_status"]
 
 [resource]
 script = ExtResource("1_status")

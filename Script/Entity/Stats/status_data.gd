@@ -13,3 +13,9 @@ enum DecayMode { NONE, DECAY_BY_ONE, CLEAR_ON_TRIGGER }
 @export var decay_mode: DecayMode = DecayMode.DECAY_BY_ONE
 @export var deals_damage_on_trigger: bool = false
 @export var bypasses_block: bool = true
+
+func modify_outgoing_damage(_ctx: DamageContext, _stacks: int) -> void:
+	pass
+
+func modify_incoming_damage(_ctx: DamageContext, _stacks: int) -> void:
+	pass
