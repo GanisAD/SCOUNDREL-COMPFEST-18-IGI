@@ -46,4 +46,4 @@ func apply_effects(targets: Array[Node], player: Node) -> void:
 		
 	for effect in effects:
 		if effect:
-			effect.execute(targets, player)
+			await effect.execute(targets, player)

@@ -127,34 +127,11 @@ text = "0"
 vertical_alignment = 1
 
 [node name="StatusContainer" type="HBoxContainer" parent="StatsUI" unique_id=76788993]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 72.0
+offset_top = 71.0
 offset_right = 292.0
-offset_bottom = 98.0
-theme_override_constants/separation = 10
+offset_bottom = 103.0
+theme_override_constants/separation = 6
 alignment = 1
-
-[node name="StrengthLabel" type="Label" parent="StatsUI/StatusContainer" unique_id=425771057]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-text = "Strength: 0"
-vertical_alignment = 1
-
-[node name="WeaknessLabel" type="Label" parent="StatsUI/StatusContainer" unique_id=1297776723]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-text = "Weakness: 0"
-vertical_alignment = 1
-
-[node name="ChargeLabel" type="Label" parent="StatsUI/StatusContainer" unique_id=875613474]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-text = "Charge: 0"
-vertical_alignment = 1

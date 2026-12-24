@@ -24,6 +24,7 @@ func _ready() -> void:
 	
 	# 1. SETUP STATUS PEMAIN AWAL
 	var battle_stats = character_stats.duplicate(true)
+	battle_stats.active_statuses = {}
 	current_battle_stats = battle_stats
 	battle_ui.initialize_player(battle_stats)
 	

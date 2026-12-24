@@ -7,6 +7,10 @@ const HAND_DISCARD_INTERVAL := 0.1
 
 # Dependensi ke Node Hand (HBoxContainer) untuk merender kartu secara visual 
 @export var inventory_data: InventoryData
+## Scene Floating Combat Text saat pemain menerima damage.
+@export var floating_text_scene: PackedScene = preload("res://Scene/Components/UI/floating_text.tscn")
+## Opsional: anchor UI/Node2D sebagai titik muncul FCT pemain (default: area kiri layar).
+@export var floating_text_anchor: CanvasItem
  
 var hand: Node
 var _potionContainer: PotionContainer : set = _set_potion_container
@@ -82,12 +86,15 @@ func start_turn() -> void:
 	# Menarik kartu secara berkala sesuai dengan jumlah kartu per turn milik karakter 
 	draw_cards(character_stats.cards_per_turn) 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, bleeding_bonus: int = 0) -> void:
 	if not character_stats or character_stats.health <= 0:
 		return
-		
+
+	var block_before: int = character_stats.block
 	# Lemparkan kalkulasi matematika damage ke resource stats
 	character_stats.take_damage(amount)
+	var blocked_amount: int = mini(block_before, amount)
+	spawn_damage_text(amount, bleeding_bonus, blocked_amount)
 	
 	# Di sini tempat terbaik untuk memicu efek 1st-person feedback!
 	# Contoh: CameraShake.trigger() atau HitFlash.play()
@@ -95,6 +102,38 @@ func take_damage(amount: int) -> void:
 	# Periksa kondisi kekalahan (Game Over)
 	if character_stats.health <= 0:
 		Events.player_died.emit() # Beritahu Battle Node bahwa pemain kalah
+
+func _get_floating_text_origin() -> Vector2:
+	if floating_text_anchor and is_instance_valid(floating_text_anchor):
+		if floating_text_anchor is Node2D:
+			return (floating_text_anchor as Node2D).global_position
+		elif floating_text_anchor is Control:
+			var ctrl := floating_text_anchor as Control
+			return ctrl.global_position + ctrl.size * 0.5
+	var vp_size := get_viewport().get_visible_rect().size
+	return Vector2(vp_size.x * 0.25, vp_size.y * 0.55)
+
+func spawn_floating_text(text: String, color: Color = Color.WHITE, is_bonus: bool = false) -> void:
+	if not floating_text_scene or not is_inside_tree():
+		return
+	var fct := floating_text_scene.instantiate() as FloatingText
+	if not fct:
+		return
+	get_tree().current_scene.add_child(fct)
+	var random_offset := Vector2(randf_range(-18.0, 18.0), randf_range(-10.0, 5.0))
+	fct.global_position = _get_floating_text_origin() + random_offset
+	fct.setup(text, color, is_bonus)
+
+func spawn_damage_text(total: int, bleeding_bonus: int = 0, blocked_amount: int = 0) -> void:
+	if not floating_text_scene or not is_inside_tree():
+		return
+	var fct := floating_text_scene.instantiate() as FloatingText
+	if not fct:
+		return
+	get_tree().current_scene.add_child(fct)
+	var random_offset := Vector2(randf_range(-18.0, 18.0), randf_range(-10.0, 5.0))
+	fct.global_position = _get_floating_text_origin() + random_offset
+	fct.setup_damage(total, bleeding_bonus, blocked_amount)
 
 # Logika inti untuk menarik satu kartu 
 func draw_card() -> void:

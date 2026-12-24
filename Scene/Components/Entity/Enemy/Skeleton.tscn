@@ -89,5 +89,5 @@ intent = ExtResource("16_m4gqk")
 
 [node name="EnemyStrenghtEffect" type="Node" parent="EnemyActionPicker" index="2" unique_id=721828034]
 script = ExtResource("17_7rs3b")
-strength_amount = 1
+strength_amount = 4
 intent = ExtResource("18_w2qd8")

@@ -18,7 +18,6 @@ func create_instance() -> Resource:
 	# Pastikan nilai ini sinkron dengan variabel internal di stats.gd kamu
 	instance.health = max_health 
 	instance.block = 0
-	instance.bleeding_stacks = 0
 	instance.active_statuses = {}
 	
 	return instance

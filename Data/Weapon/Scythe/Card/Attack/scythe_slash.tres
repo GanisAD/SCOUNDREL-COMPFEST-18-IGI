@@ -2,22 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dvyj2b2cpwx8y" path="res://Script/Effect/effect.gd" id="1_effect"]
 [ext_resource type="Script" uid="uid://ccso1xnryn254" path="res://Script/Effect/damageEffect.gd" id="2_damage"]
-[ext_resource type="Script" uid="uid://djdr5kk0g4ngp" path="res://Script/Effect/bleeding_effect.gd" id="3_bleeding"]
+[ext_resource type="Script" uid="uid://cy2bq4varwchk" path="res://Script/Effect/apply_status_effect.gd" id="3_apply"]
 [ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="4_card"]
+[ext_resource type="Resource" path="res://Data/Status/bleeding_status.tres" id="5_status"]
 
 [sub_resource type="Resource" id="Resource_damage"]
 script = ExtResource("2_damage")
-amount = 4
+amount = 3
 
 [sub_resource type="Resource" id="Resource_bleeding"]
-script = ExtResource("3_bleeding")
+script = ExtResource("3_apply")
+status = ExtResource("5_status")
 amount = 2
 
 [resource]
 script = ExtResource("4_card")
 id = "scythe_slash"
 name = "Scythe Slash"
-description = "Deal 4 damage to all enemies and apply 2 Bleeding."
+description = "Deal 3 damage to all enemies and apply 2 Bleeding."
 target = 2
 cost = 3
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_damage"), SubResource("Resource_bleeding")])

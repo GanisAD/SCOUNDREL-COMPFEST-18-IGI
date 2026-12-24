@@ -19,3 +19,6 @@ func modify_outgoing_damage(_ctx: DamageContext, _stacks: int) -> void:
 
 func modify_incoming_damage(_ctx: DamageContext, _stacks: int) -> void:
 	pass
+
+func on_tick(_stats: Stats, _stacks: int) -> void:
+	pass
