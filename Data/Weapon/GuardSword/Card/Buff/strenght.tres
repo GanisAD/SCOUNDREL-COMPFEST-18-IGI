@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cy2bq4varwchk" path="res://Script/Effect/apply_status_effect.gd" id="2_14mjh"]
 [ext_resource type="Texture2D" uid="uid://cned5vu2h7lkn" path="res://Resources/Card/Frame/face-card-heart.png" id="3_5i142"]
 [ext_resource type="Texture2D" uid="uid://7hahuc2kfap6" path="res://Resources/Card/Icon/strenght wo bg(1).png" id="3_14mjh"]
-[ext_resource type="Resource" path="res://Data/Status/strength_status.tres" id="4_status"]
+[ext_resource type="Resource" uid="uid://cwqlbet4savgj" path="res://Data/Status/strength_status.tres" id="4_status"]
 
 [sub_resource type="Resource" id="Resource_dr6gs"]
 script = ExtResource("2_14mjh")

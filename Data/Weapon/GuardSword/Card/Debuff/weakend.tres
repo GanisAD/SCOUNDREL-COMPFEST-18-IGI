@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="1_yrf86"]
 [ext_resource type="Script" uid="uid://cy2bq4varwchk" path="res://Script/Effect/apply_status_effect.gd" id="2_3qvdl"]
 [ext_resource type="Texture2D" uid="uid://bp4snqnbggdgg" path="res://Resources/Card/Frame/face-card-spade.png" id="3_3qvdl"]
-[ext_resource type="Resource" path="res://Data/Status/weakened_status.tres" id="4_status"]
+[ext_resource type="Resource" uid="uid://c4rmcy0ifxkx2" path="res://Data/Status/weakened_status.tres" id="4_status"]
 
 [sub_resource type="Resource" id="Resource_d54dn"]
 script = ExtResource("2_3qvdl")

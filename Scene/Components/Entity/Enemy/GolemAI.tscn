@@ -16,7 +16,6 @@ intent = ExtResource("5_block_intent")
 
 [node name="RegularShieldAction" type="Node" parent="." unique_id=233585270]
 script = ExtResource("3_block")
-block_amount = 4
 intent = ExtResource("5_block_intent")
 weight = 3.0
 
@@ -24,3 +23,4 @@ weight = 3.0
 script = ExtResource("4_attack")
 damage = 8
 intent = ExtResource("6_attack_intent")
+weight = 2.0

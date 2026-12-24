@@ -22,6 +22,7 @@ enum BlockResetType {
 var health: int : set = set_health 
 var block: int : set = set_block 
 var charge_stacks: int = 0 : set = _set_charge_stacks
+var bleeding_stacks: int = 0 : set = _set_bleeding_stacks
 var active_statuses: Dictionary = {}
 
 const STRENGTH_STATUS_RES := preload("res://Data/Status/strength_status.tres")
@@ -99,6 +100,14 @@ func _set_charge_stacks(value: int) -> void:
 func consume_charge() -> void:
 	if charge_stacks > 0:
 		self.charge_stacks = 0
+
+func _set_bleeding_stacks(value: int) -> void:
+	bleeding_stacks = maxi(0, value)
+	stats_changed.emit()
+
+func decay_bleeding(amount: int = 1) -> void:
+	if bleeding_stacks > 0:
+		self.bleeding_stacks -= amount
 
 func apply_status(status_data: StatusData, stacks: int) -> void:
 	if status_data == null or stacks <= 0:
@@ -186,6 +195,10 @@ func apply_incoming_damage_modifiers(ctx: DamageContext) -> void:
 			if entry.has("data") and entry.data and entry.data.has_method("modify_incoming_damage"):
 				entry.data.modify_incoming_damage(ctx, entry.stacks)
 
+	# Bonus damage konstan dari Bleeding (tetap tertahan oleh Block)
+	if "bleeding_stacks" in self and bleeding_stacks > 0:
+		ctx.independent_bonus += float(bleeding_stacks)
+
 	# 2. Fallback transisi legacy (hapus setelah migrasi penuh ke StatusData)
 	if not ("active_statuses" in self and active_statuses.has(&"vulnerable")):
 		if "vulnerable_stacks" in self:
@@ -197,5 +210,6 @@ func create_instance() -> Resource:
 	var instance: Stats = self.duplicate()
 	instance.health = max_health
 	instance.block = 0
+	instance.bleeding_stacks = 0
 	instance.active_statuses = {}
 	return instance

@@ -105,6 +105,8 @@ func start_enemy_turn() -> void:
 						enemy.queue_free()
 						continue
 			await enemy.do_turn()
+			if is_instance_valid(enemy) and enemy.stats and enemy.stats.has_method("decay_bleeding"):
+				enemy.stats.decay_bleeding(1)
 			await get_tree().create_timer(0.4).timeout
 	
 	enemy_turn_ended.emit()

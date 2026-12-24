@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dkknodrrody1c"]
+
+[ext_resource type="Script" uid="uid://dvyj2b2cpwx8y" path="res://Script/Effect/effect.gd" id="1_effect"]
+[ext_resource type="Script" uid="uid://ccso1xnryn254" path="res://Script/Effect/damageEffect.gd" id="2_damage"]
+[ext_resource type="Script" uid="uid://djdr5kk0g4ngp" path="res://Script/Effect/bleeding_effect.gd" id="3_bleeding"]
+[ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="4_card"]
+
+[sub_resource type="Resource" id="Resource_damage"]
+script = ExtResource("2_damage")
+amount = 2
+repeats = 3
+
+[sub_resource type="Resource" id="Resource_bleeding"]
+script = ExtResource("3_bleeding")
+
+[resource]
+script = ExtResource("4_card")
+id = "reaper_flurry"
+name = "Reaper Flurry"
+description = "Deal 2 damage 3 times to all enemies and apply 1 Bleeding."
+target = 2
+cost = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_damage"), SubResource("Resource_bleeding")])

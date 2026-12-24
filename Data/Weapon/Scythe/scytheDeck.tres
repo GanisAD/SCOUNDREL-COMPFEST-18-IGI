@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardPile" format=3]
+
+[ext_resource type="Script" path="res://Script/Card/CardData.gd" id="1_card"]
+[ext_resource type="Script" path="res://Script/Card/pile/cardPile.gd" id="2_pile"]
+[ext_resource type="Resource" path="res://Data/Weapon/Scythe/Card/Attack/scythe_slash.tres" id="3_slash"]
+[ext_resource type="Resource" path="res://Data/Weapon/Scythe/Card/Attack/reaper_flurry.tres" id="4_flurry"]
+
+[resource]
+script = ExtResource("2_pile")
+cards = Array[ExtResource("1_card")]([ExtResource("3_slash"), ExtResource("4_flurry")])
