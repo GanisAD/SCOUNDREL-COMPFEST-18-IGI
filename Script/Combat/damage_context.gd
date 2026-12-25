@@ -1,9 +1,16 @@
 class_name DamageContext
 extends RefCounted
 
+enum DamageType {
+	NORMAL,
+	BLUNT
+}
+
 var base_damage: int = 0
 var attacker_stats: Resource
 var receiver_stats: Resource
+var damage_type: DamageType = DamageType.NORMAL
+var block_pierce_ratio: float = 0.0 # 0.0 = normal, 0.8 = 80% pierce, 1.0 = full bypass
 
 # Bucket 1: Bonus datar yang ikut dikali Strength / Weakened / Vulnerable (contoh: Charge)
 var pre_mult_bonus: float = 0.0

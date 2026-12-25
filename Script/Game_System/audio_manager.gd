@@ -300,7 +300,6 @@ func _on_card_played(card: Card) -> void:
 						stream = sfx_club_attack
 					elif equipped_weapon.weapon_type == "Scythe":
 						stream = sfx_scythe_attack
-`
 			if not stream:
 				stream = sfx_weapon if sfx_weapon else sfx_bare_hand
 			play_sfx(stream, randf_range(0.95, 1.05))

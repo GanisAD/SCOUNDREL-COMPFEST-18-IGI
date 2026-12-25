@@ -4,6 +4,8 @@ extends Effect
 @export var amount: int = 0
 @export var repeats: int = 1
 @export var delay_between_hits: float = 0.18
+@export var damage_type: DamageContext.DamageType = DamageContext.DamageType.NORMAL
+@export_range(0.0, 1.0, 0.05) var block_pierce_ratio: float = 0.0
 
 func execute(targets: Array[Node], player: Node) -> void:
 	var attacker_stats = null
@@ -42,8 +44,11 @@ func execute(targets: Array[Node], player: Node) -> void:
 			if receiver_stats and receiver_stats.has_method("get_status_stacks"):
 				bleeding_bonus = receiver_stats.get_status_stacks(&"bleeding")
 
-			var final_damage: int = DamageCalculator.calculate_damage(amount, attacker_stats, receiver_stats)
-			target.take_damage(final_damage, bleeding_bonus)
+			var ctx := DamageContext.new(amount, attacker_stats, receiver_stats)
+			ctx.damage_type = damage_type
+			ctx.block_pierce_ratio = block_pierce_ratio
+			var final_damage: int = DamageCalculator.calculate(ctx)
+			target.take_damage(final_damage, bleeding_bonus, ctx.block_pierce_ratio)
 
 		if i > 0 and hit_any and is_player_attack and ph:
 			Events.weapon_used.emit(ph.get_equipped_weapon())

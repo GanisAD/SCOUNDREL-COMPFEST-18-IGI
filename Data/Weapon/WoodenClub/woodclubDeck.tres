@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardPile" format=3 uid="uid://hmg03dw4vs8b"]
+
+[ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="1_xqihl"]
+[ext_resource type="Resource" uid="uid://buw1bba313mob" path="res://Data/Weapon/WoodenClub/Card/Attack/woodclub_bash.tres" id="2_udefc"]
+[ext_resource type="Resource" uid="uid://btw8uwybxcu2m" path="res://Data/Weapon/WoodenClub/Card/Attack/woodclub_double_bonk.tres" id="3_db7x3"]
+[ext_resource type="Resource" uid="uid://31d7d6rhanjq" path="res://Data/Weapon/WoodenClub/Card/Buff/woodclub_charge.tres" id="4_co372"]
+[ext_resource type="Resource" uid="uid://u6fswu388w3o" path="res://Data/Weapon/WoodenClub/Card/Buff/woodclub_shield.tres" id="5_rmyjj"]
+[ext_resource type="Script" uid="uid://biv3qhf8i5vce" path="res://Script/Card/pile/cardPile.gd" id="6_y7h57"]
+
+[resource]
+script = ExtResource("6_y7h57")
+cards = Array[ExtResource("1_xqihl")]([ExtResource("2_udefc"), ExtResource("3_db7x3"), ExtResource("4_co372"), ExtResource("5_rmyjj")])
+metadata/_custom_type_script = "uid://biv3qhf8i5vce"

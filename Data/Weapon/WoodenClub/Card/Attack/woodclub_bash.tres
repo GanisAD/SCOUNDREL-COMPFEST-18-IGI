@@ -8,14 +8,16 @@
 
 [sub_resource type="Resource" id="Resource_pak8i"]
 script = ExtResource("2_6us5c")
-amount = 5
+amount = 6
+damage_type = 1
 metadata/_custom_type_script = "uid://ccso1xnryn254"
 
 [resource]
 script = ExtResource("4_rl7rh")
 name = "bash"
-description = "deal 5 damage of blunt damage"
+description = "deal 6 blunt damage to singgle enemy"
 icon = ExtResource("3_e8hyb")
 frame = ExtResource("3_6us5c")
+cost = 2
 effects = Array[ExtResource("1_lq7jn")]([SubResource("Resource_pak8i")])
 metadata/_custom_type_script = "uid://pyfgi1lxe2mu"

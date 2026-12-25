@@ -10,6 +10,7 @@
 [sub_resource type="Resource" id="Resource_dr6gs"]
 script = ExtResource("2_14mjh")
 status = ExtResource("4_status")
+amount = 2
 
 [resource]
 script = ExtResource("1_b5fmi")
@@ -19,5 +20,6 @@ icon = ExtResource("3_14mjh")
 frame = ExtResource("3_5i142")
 type = 2
 target = 0
+cost = 2
 effects = Array[ExtResource("1_ovf7n")]([SubResource("Resource_dr6gs")])
 metadata/_custom_type_script = "uid://pyfgi1lxe2mu"

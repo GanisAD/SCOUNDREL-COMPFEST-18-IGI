@@ -48,19 +48,19 @@ func reset_block() -> void:
 
 
 # Fungsi matematika generik untuk kalkulasi pengurangan HP saat terkena serangan kartu/musuh 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, pierce_ratio: float = 0.0) -> void:
 	if amount <= 0:
 		return
-		
-	# Aturan dasar roguelike card game: kurangi Armor/Block terlebih dahulu 
-	if block > 0:
-		var damage_mitigated = min(block, amount)
-		block -= damage_mitigated
-		amount -= damage_mitigated
-		
-	# Sisa damage yang lolos dari Block baru memotong HP asli 
-	if amount > 0:
-		health -= amount
+
+	var clamped_pierce := clampf(pierce_ratio, 0.0, 1.0)
+	var pierced_damage := roundi(amount * clamped_pierce)
+	var blockable_damage := amount - pierced_damage
+
+	var remaining_after_block := clampi(blockable_damage - block, 0, blockable_damage)
+	self.block = clampi(block - blockable_damage, 0, block)
+
+	var total_hp_damage := pierced_damage + remaining_after_block
+	self.health = clampi(health - total_hp_damage, 0, max_health)
 
 func apply_status(status_data: StatusData, stacks: int) -> void:
 	if status_data == null or stacks <= 0:

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://31d7d6rhanjq"]
+
+[ext_resource type="Script" uid="uid://dvyj2b2cpwx8y" path="res://Script/Effect/effect.gd" id="1_8ctqa"]
+[ext_resource type="Script" uid="uid://cy2bq4varwchk" path="res://Script/Effect/apply_status_effect.gd" id="2_5i3ha"]
+[ext_resource type="Resource" path="res://Data/Status/charge_status.tres" id="3_5k3k6"]
+[ext_resource type="Texture2D" uid="uid://cned5vu2h7lkn" path="res://Resources/Card/Frame/face-card-heart.png" id="4_387xf"]
+[ext_resource type="Texture2D" uid="uid://dirpqli78h1f6" path="res://Resources/Card/Icon/club.jpg" id="5_p0bw8"]
+[ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="6_b0c6s"]
+[ext_resource type="AudioStream" uid="uid://bmuh7oiy7e6tm" path="res://Resources/Audio/SFX/weapons/ClubCharge.ogg" id="7_nywks"]
+
+[sub_resource type="Resource" id="Resource_xg0st"]
+script = ExtResource("2_5i3ha")
+status = ExtResource("3_5k3k6")
+amount = 3
+
+[resource]
+script = ExtResource("6_b0c6s")
+id = "12"
+name = "Charge"
+description = "Stacking up weapon damage as much as you can, then release it in singgle blow."
+icon = ExtResource("5_p0bw8")
+frame = ExtResource("4_387xf")
+type = 2
+target = 0
+effects = Array[ExtResource("1_8ctqa")]([SubResource("Resource_xg0st")])
+sound_override = ExtResource("7_nywks")
+metadata/_custom_type_script = "uid://pyfgi1lxe2mu"
