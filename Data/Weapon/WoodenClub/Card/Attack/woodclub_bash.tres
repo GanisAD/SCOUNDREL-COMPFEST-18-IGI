@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dvyj2b2cpwx8y" path="res://Script/Effect/effect.gd" id="1_lq7jn"]
 [ext_resource type="Script" uid="uid://ccso1xnryn254" path="res://Script/Effect/damageEffect.gd" id="2_6us5c"]
+[ext_resource type="Resource" uid="uid://b6fjvhsean1fe" path="res://Data/Damage/blunt_damage.tres" id="2_rtagd"]
 [ext_resource type="Texture2D" uid="uid://bakamd7el7t3f" path="res://Resources/Card/Frame/face-card-diamond.png" id="3_6us5c"]
 [ext_resource type="Texture2D" uid="uid://dirpqli78h1f6" path="res://Resources/Card/Icon/club.jpg" id="3_e8hyb"]
 [ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="4_rl7rh"]
 
-[sub_resource type="Resource" id="Resource_pak8i"]
+[sub_resource type="Resource" id="Resource_mh08b"]
 script = ExtResource("2_6us5c")
-amount = 6
-damage_type = 1
+damage_type = ExtResource("2_rtagd")
 metadata/_custom_type_script = "uid://ccso1xnryn254"
 
 [resource]
@@ -19,5 +19,5 @@ description = "deal 6 blunt damage to singgle enemy"
 icon = ExtResource("3_e8hyb")
 frame = ExtResource("3_6us5c")
 cost = 2
-effects = Array[ExtResource("1_lq7jn")]([SubResource("Resource_pak8i")])
+effects = Array[ExtResource("1_lq7jn")]([SubResource("Resource_mh08b")])
 metadata/_custom_type_script = "uid://pyfgi1lxe2mu"

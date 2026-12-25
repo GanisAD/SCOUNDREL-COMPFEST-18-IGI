@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c8skelai00001"]
+
+[ext_resource type="Script" uid="uid://bh60cpy5uy2yt" path="res://Script/Entity/Enemy/enemy_action_picker.gd" id="1_picker"]
+[ext_resource type="Script" uid="uid://cy6rkfoqhnhgi" path="res://Script/Entity/Enemy/Action/enemy_attack.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://cpwqtekw0l7s1" path="res://Script/Entity/Enemy/Action/enemy_block.gd" id="3_block"]
+[ext_resource type="Script" uid="uid://i08bkieiqxwq" path="res://Script/Entity/Enemy/Action/enemy_strenght_buff.gd" id="4_strength"]
+[ext_resource type="Resource" uid="uid://cruxt8ofgn1eq" path="res://Script/Entity/Enemy/Intent/attackIntent.tres" id="5_attack_intent"]
+[ext_resource type="Resource" uid="uid://t17ikvgvlyfs" path="res://Script/Entity/Enemy/Intent/blockIntent.tres" id="6_block_intent"]
+[ext_resource type="Resource" uid="uid://clkwesslalr20" path="res://Script/Entity/Enemy/Intent/strenghtIntent.tres" id="7_strength_intent"]
+
+[node name="SkeletonAI" type="Node" unique_id=967924178]
+script = ExtResource("1_picker")
+
+[node name="EnemyAttack" type="Node" parent="." unique_id=225846787]
+script = ExtResource("2_attack")
+intent = ExtResource("5_attack_intent")
+
+[node name="EnemyBlock" type="Node" parent="." unique_id=193863620]
+script = ExtResource("3_block")
+intent = ExtResource("6_block_intent")
+
+[node name="EnemyStrenghtEffect" type="Node" parent="." unique_id=721828034]
+script = ExtResource("4_strength")
+strength_amount = 4
+intent = ExtResource("7_strength_intent")

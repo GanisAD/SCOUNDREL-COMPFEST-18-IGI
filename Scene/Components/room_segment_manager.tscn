@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/room_segment_manager.gd" id="1_rsm"]
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/floor_segment.gd" id="2_fs"]
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/segment_room_entry.gd" id="3_sre"]
+[ext_resource type="Resource" uid="uid://q4y4jmlebogg" path="res://Data/Room/club.tres" id="4_club"]
+[ext_resource type="Resource" uid="uid://q08ausaafx2d" path="res://Data/Room/diamond.tres" id="5_diamond"]
+[ext_resource type="Resource" uid="uid://dry13tqv688s4" path="res://Data/Room/heart.tres" id="6_heart"]
+[ext_resource type="Resource" uid="uid://cr3mpd5fo4uc4" path="res://Data/Room/spade.tres" id="7_spade"]
+
+[node name="RoomSegmentManager" type="Node"]
+script = ExtResource("1_rsm")
+
+[node name="Tier_1_Early" type="Node" parent="."]
+script = ExtResource("2_fs")
+segment_name = "Early Floors"
+min_floor = 1
+max_floor = 4
+
+[node name="ClubEntry" type="Node" parent="Tier_1_Early"]
+script = ExtResource("3_sre")
+room_data = ExtResource("4_club")
+weight = 1.0
+
+[node name="DiamondEntry" type="Node" parent="Tier_1_Early"]
+script = ExtResource("3_sre")
+room_data = ExtResource("5_diamond")
+weight = 2.0
+
+[node name="HeartEntry" type="Node" parent="Tier_1_Early"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_heart")
+weight = 2.0
+
+[node name="SpadeEntry" type="Node" parent="Tier_1_Early"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_spade")
+weight = 1.0
+
+[node name="Tier_2_Mid" type="Node" parent="."]
+script = ExtResource("2_fs")
+segment_name = "Mid Floors"
+min_floor = 5
+max_floor = 8
+
+[node name="ClubEntry" type="Node" parent="Tier_2_Mid"]
+script = ExtResource("3_sre")
+room_data = ExtResource("4_club")
+weight = 2.0
+
+[node name="DiamondEntry" type="Node" parent="Tier_2_Mid"]
+script = ExtResource("3_sre")
+room_data = ExtResource("5_diamond")
+weight = 1.5
+
+[node name="HeartEntry" type="Node" parent="Tier_2_Mid"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_heart")
+weight = 1.5
+
+[node name="SpadeEntry" type="Node" parent="Tier_2_Mid"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_spade")
+weight = 1.0
+
+[node name="Tier_3_Late" type="Node" parent="."]
+script = ExtResource("2_fs")
+segment_name = "Late Floors"
+min_floor = 9
+max_floor = 12
+
+[node name="ClubEntry" type="Node" parent="Tier_3_Late"]
+script = ExtResource("3_sre")
+room_data = ExtResource("4_club")
+weight = 2.5
+
+[node name="DiamondEntry" type="Node" parent="Tier_3_Late"]
+script = ExtResource("3_sre")
+room_data = ExtResource("5_diamond")
+weight = 1.0
+
+[node name="HeartEntry" type="Node" parent="Tier_3_Late"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_heart")
+weight = 1.0
+
+[node name="SpadeEntry" type="Node" parent="Tier_3_Late"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_spade")
+weight = 1.5
+
+[node name="Tier_4_Peak" type="Node" parent="."]
+script = ExtResource("2_fs")
+segment_name = "Peak Floor"
+min_floor = 13
+max_floor = 13
+
+[node name="ClubEntry" type="Node" parent="Tier_4_Peak"]
+script = ExtResource("3_sre")
+room_data = ExtResource("4_club")
+weight = 3.0
+
+[node name="DiamondEntry" type="Node" parent="Tier_4_Peak"]
+script = ExtResource("3_sre")
+room_data = ExtResource("5_diamond")
+weight = 0.5
+
+[node name="HeartEntry" type="Node" parent="Tier_4_Peak"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_heart")
+weight = 1.0
+
+[node name="SpadeEntry" type="Node" parent="Tier_4_Peak"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_spade")
+weight = 1.5

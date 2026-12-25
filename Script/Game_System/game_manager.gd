@@ -26,6 +26,8 @@ var forfeits_used_this_floor: int = 0
 var last_entered_door_index: int = -1
 
 # --- PENGELOLA POOL RUANGAN PER RUN ---
+const ROOM_SEGMENT_MANAGER_SCENE: PackedScene = preload("res://Scene/Components/room_segment_manager.tscn")
+var room_segment_manager: RoomSegmentManager = null
 var room_pool_manager: RoomPoolManager = null
 
 # --- DATA PINTU YANG AKTIF ---
@@ -37,8 +39,13 @@ var current_room_data: RoomInstance = null
 var current_encounter: Array[EnemyStats] = []
 
 func _ready() -> void:
+	if room_segment_manager == null and ROOM_SEGMENT_MANAGER_SCENE != null:
+		room_segment_manager = ROOM_SEGMENT_MANAGER_SCENE.instantiate() as RoomSegmentManager
+		if room_segment_manager != null:
+			add_child(room_segment_manager)
 	if room_pool_manager == null:
 		room_pool_manager = RoomPoolManager.new()
+	room_pool_manager.segment_manager = room_segment_manager
 	if active_doors_data.is_empty():
 		start_new_run()
 
@@ -72,6 +79,7 @@ func load_floor_doors(floor_number: int) -> void:
 	
 	if room_pool_manager == null:
 		room_pool_manager = RoomPoolManager.new()
+		room_pool_manager.segment_manager = room_segment_manager
 		room_pool_manager.generate_run_pool(max_floor)
 		
 	var floor_rooms = room_pool_manager.get_floor_rooms(floor_number)
@@ -116,6 +124,7 @@ func start_new_run() -> void:
 	
 	if room_pool_manager == null:
 		room_pool_manager = RoomPoolManager.new()
+	room_pool_manager.segment_manager = room_segment_manager
 	room_pool_manager.generate_run_pool(max_floor)
 	
 	load_floor_doors(current_floor)

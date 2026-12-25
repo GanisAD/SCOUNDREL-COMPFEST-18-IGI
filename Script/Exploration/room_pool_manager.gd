@@ -22,11 +22,14 @@ const DEFAULT_ROOM_PATHS: Dictionary = {
 ## Value: Array[RooomInstance] (panjang ROOMS_PER_FLOOR)
 var floor_rooms_pool: Dictionary = {}
 
-## Pool kustom per tier / segmen (opsional, untuk level segmentation di masa depan):
+## Pool kustom per tier / segmen (opsional, legacy fallback):
 var tier_1_pool: Array[RoomData] = [] # Lantai 1 - 4
 var tier_2_pool: Array[RoomData] = [] # Lantai 5 - 8
 var tier_3_pool: Array[RoomData] = [] # Lantai 9 - 12
 var tier_4_pool: Array[RoomData] = [] # Lantai 13 (Puncak/Boss)
+
+## Node-based Level Segmentation Manager (Prioritas utama jika tersedia)
+var segment_manager: RoomSegmentManager = null
 
 ## Deck kustom 52 kartu (opsional, jika ingin menentukan deck spesifik):
 var custom_master_deck: Array[RoomData] = []
@@ -51,8 +54,8 @@ func _load_default_room_resources() -> void:
 			push_warning("RoomPoolManager: File template ruangan tidak ditemukan di %s" % path)
 
 ## Menghasilkan struktur pool ruangan untuk seluruh run (Lantai 1 sampai max_floor).
-## Mendukung custom deck, segmented tier pools, dan fallback generator 52 kartu.
-func generate_run_pool(max_floor: int = DEFAULT_MAX_FLOOR) -> void:
+## Mendukung custom deck, node-based RoomSegmentManager, segmented tier pools, dan fallback generator 52 kartu.
+func generate_run_pool(max_floor: int = DEFAULT_MAX_FLOOR, rng: RandomNumberGenerator = null) -> void:
 	floor_rooms_pool.clear()
 
 	# Prioritas 1: Gunakan custom master deck jika disediakan
@@ -60,12 +63,17 @@ func generate_run_pool(max_floor: int = DEFAULT_MAX_FLOOR) -> void:
 		_generate_from_master_deck(custom_master_deck, max_floor)
 		return
 
-	# Prioritas 2: Gunakan segmented tier pools jika tersedia
+	# Prioritas 2: Gunakan Node-based RoomSegmentManager jika tersedia
+	if segment_manager != null:
+		_generate_from_segment_manager(max_floor, rng)
+		return
+
+	# Prioritas 3: Gunakan segmented tier pools jika tersedia
 	if _has_segmented_pools():
 		_generate_from_segmented_tiers(max_floor)
 		return
 
-	# Prioritas 3 (Default): Buat 52-card balanced deck dari template default
+	# Prioritas 4 (Default): Buat 52-card balanced deck dari template default
 	_generate_default_52_deck(max_floor)
 
 ## Mengambil daftar RoomData untuk lantai tertentu
@@ -147,6 +155,23 @@ func _generate_from_master_deck(deck: Array[RoomData], max_floor: int) -> void:
 				# Jika kartu habis, ambil acak dari deck
 				chosen_data = shuffled.pick_random()
 			floor_rooms.append(RoomInstance.new(chosen_data))
+		floor_rooms_pool[floor_num] = floor_rooms
+
+func _generate_from_segment_manager(max_floor: int, rng: RandomNumberGenerator = null) -> void:
+	for floor_num in range(1, max_floor + 1):
+		var floor_rooms: Array[RoomInstance] = []
+		for _s in range(ROOMS_PER_FLOOR):
+			var chosen_data: RoomData = segment_manager.roll_room_for_floor(floor_num, rng)
+			if chosen_data != null:
+				floor_rooms.append(RoomInstance.new(chosen_data))
+			else:
+				# Fallback per-lantai jika lantai tidak tercakup atau segmen kosong
+				floor_rooms = _create_fallback_floor_rooms()
+				break
+
+		if floor_rooms.is_empty():
+			floor_rooms = _create_fallback_floor_rooms()
+
 		floor_rooms_pool[floor_num] = floor_rooms
 
 func _has_segmented_pools() -> bool:

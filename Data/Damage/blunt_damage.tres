@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DamageTypeData" format=3 uid="uid://b6fjvhsean1fe"]
+
+[ext_resource type="Script" uid="uid://c5o0152eo21k0" path="res://Script/Combat/damage_type_data.gd" id="1_rc10m"]
+
+[resource]
+script = ExtResource("1_rc10m")
+id = &"blunt"
+display_name = "Blunt"
+default_block_pierce_ratio = 0.8
+metadata/_custom_type_script = "uid://c5o0152eo21k0"

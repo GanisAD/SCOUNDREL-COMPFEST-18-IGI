@@ -4,7 +4,7 @@ extends Effect
 @export var amount: int = 0
 @export var repeats: int = 1
 @export var delay_between_hits: float = 0.18
-@export var damage_type: DamageContext.DamageType = DamageContext.DamageType.NORMAL
+@export var damage_type: DamageTypeData
 @export_range(0.0, 1.0, 0.05) var block_pierce_ratio: float = 0.0
 
 func execute(targets: Array[Node], player: Node) -> void:
@@ -46,7 +46,7 @@ func execute(targets: Array[Node], player: Node) -> void:
 
 			var ctx := DamageContext.new(amount, attacker_stats, receiver_stats)
 			ctx.damage_type = damage_type
-			ctx.block_pierce_ratio = block_pierce_ratio
+			ctx.block_pierce_ratio = maxf(block_pierce_ratio, damage_type.default_block_pierce_ratio) if damage_type else block_pierce_ratio
 			var final_damage: int = DamageCalculator.calculate(ctx)
 			target.take_damage(final_damage, bleeding_bonus, ctx.block_pierce_ratio)
 
