@@ -19,7 +19,11 @@ func execute(targets: Array[Node], player: Node) -> void:
 	else:
 		tree = Engine.get_main_loop() as SceneTree
 
+	var ph: Node = Engine.get_main_loop().root.get_node_or_null("PlayerHandler") if Engine.get_main_loop() else null
+	var is_player_attack: bool = player != null and (player.is_in_group("player") or player == ph)
+
 	for i in range(repeats):
+		var hit_any := false
 		for target in targets:
 			if not is_instance_valid(target) or not target.has_method("take_damage"):
 				continue
@@ -33,12 +37,16 @@ func execute(targets: Array[Node], player: Node) -> void:
 			if receiver_stats and receiver_stats.health <= 0:
 				continue
 
+			hit_any = true
 			var bleeding_bonus: int = 0
 			if receiver_stats and receiver_stats.has_method("get_status_stacks"):
 				bleeding_bonus = receiver_stats.get_status_stacks(&"bleeding")
 
 			var final_damage: int = DamageCalculator.calculate_damage(amount, attacker_stats, receiver_stats)
 			target.take_damage(final_damage, bleeding_bonus)
+
+		if i > 0 and hit_any and is_player_attack and ph:
+			Events.weapon_used.emit(ph.get_equipped_weapon())
 
 		if i < repeats - 1 and delay_between_hits > 0.0 and tree:
 			await tree.create_timer(delay_between_hits).timeout

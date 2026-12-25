@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://hohj8e36lmwd"
+path="res://.godot/imported/shield up.ogg-4e3c4b600c2da7402cff726c3929b08c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Resources/Audio/SFX/combat/shield up.ogg"
+dest_files=["res://.godot/imported/shield up.ogg-4e3c4b600c2da7402cff726c3929b08c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

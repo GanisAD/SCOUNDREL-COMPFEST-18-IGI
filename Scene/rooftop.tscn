@@ -20,16 +20,16 @@
 [ext_resource type="PackedScene" uid="uid://debuffui001" path="res://Scene/Components/Item/debuff.tscn" id="19_qq4nf"]
 [ext_resource type="PackedScene" uid="uid://c4mlymrvbisoi" path="res://Scene/PauseMenu.tscn" id="20_43jmw"]
 [ext_resource type="Script" uid="uid://bacju5ksgja7j" path="res://Script/Game_System/audio_manager.gd" id="21_t1hkg"]
-[ext_resource type="AudioStream" uid="uid://ddbctgtrkklf2" path="res://Resources/Audio/SFX/draw card/draw card sfx 2, credit oxidvideos.mp3" id="22_sxw2s"]
-[ext_resource type="AudioStream" uid="uid://ush86j0df115" path="res://Resources/Audio/SFX/draw card/draw card sfx 3, credit oxidvideos.mp3" id="23_fimg5"]
-[ext_resource type="AudioStream" uid="uid://porjbsydo103" path="res://Resources/Audio/SFX/turn sfx/enemy turn.ogg" id="24_y6jjl"]
-[ext_resource type="AudioStream" uid="uid://cce1i6t66dvlo" path="res://Resources/Audio/SFX/jingle/victory/victory jingle.ogg" id="25_jcmw5"]
-[ext_resource type="AudioStream" uid="uid://f4rs5ojn7i7h" path="res://Resources/Audio/SFX/jingle/defeat/defeat jingle 2.ogg" id="26_dcl8m"]
-[ext_resource type="AudioStream" uid="uid://d33k11chol1mv" path="res://Resources/Audio/SFX/elevator/freesound_community-elevator-75341.mp3" id="27_0fa35"]
-[ext_resource type="AudioStream" uid="uid://orynqa8s2iuo" path="res://Resources/Audio/SFX/sword/sword swing 2.ogg" id="28_qodyb"]
-[ext_resource type="AudioStream" uid="uid://tjmbktxcpql" path="res://Resources/Audio/SFX/drink potion/potion drink 2.wav" id="29_40a5m"]
-[ext_resource type="AudioStream" uid="uid://hohj8e36lmwd" path="res://Resources/Audio/SFX/shield/shield up.ogg" id="30_o6nm7"]
-[ext_resource type="AudioStream" uid="uid://bcjfrcjv50o1t" path="res://Resources/Audio/SFX/hit impact/hitHurt 8.wav" id="31_78fji"]
+[ext_resource type="AudioStream" uid="uid://ddbctgtrkklf2" path="res://Resources/Audio/SFX/cards/draw card sfx 2, credit oxidvideos.mp3" id="22_sxw2s"]
+[ext_resource type="AudioStream" uid="uid://ush86j0df115" path="res://Resources/Audio/SFX/cards/draw card sfx 3, credit oxidvideos.mp3" id="23_fimg5"]
+[ext_resource type="AudioStream" uid="uid://porjbsydo103" path="res://Resources/Audio/SFX/combat/enemy turn.ogg" id="24_y6jjl"]
+[ext_resource type="AudioStream" uid="uid://cce1i6t66dvlo" path="res://Resources/Audio/SFX/jingles/victory jingle.ogg" id="25_jcmw5"]
+[ext_resource type="AudioStream" uid="uid://f4rs5ojn7i7h" path="res://Resources/Audio/SFX/jingles/defeat jingle 2.ogg" id="26_dcl8m"]
+[ext_resource type="AudioStream" uid="uid://d33k11chol1mv" path="res://Resources/Audio/SFX/environment/freesound_community-elevator-75341.mp3" id="27_0fa35"]
+[ext_resource type="AudioStream" uid="uid://orynqa8s2iuo" path="res://Resources/Audio/SFX/weapons/sword swing 2.ogg" id="28_qodyb"]
+[ext_resource type="AudioStream" uid="uid://tjmbktxcpql" path="res://Resources/Audio/SFX/combat/potion drink 2.wav" id="29_40a5m"]
+[ext_resource type="AudioStream" uid="uid://hohj8e36lmwd" path="res://Resources/Audio/SFX/combat/shield up.ogg" id="30_o6nm7"]
+[ext_resource type="AudioStream" uid="uid://bcjfrcjv50o1t" path="res://Resources/Audio/SFX/combat/hitHurt 8.wav" id="31_78fji"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg0st"]
 size = Vector2(1928, 748)
@@ -241,7 +241,6 @@ offset_bottom = 1082.0
 script = ExtResource("21_t1hkg")
 sfx_card_draw = ExtResource("22_sxw2s")
 sfx_card_discard = ExtResource("23_fimg5")
-sfx_turn_player_start = ExtResource("24_y6jjl")
 sfx_turn_enemy_start = ExtResource("24_y6jjl")
 sfx_victory = ExtResource("25_jcmw5")
 sfx_defeat = ExtResource("26_dcl8m")

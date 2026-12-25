@@ -141,6 +141,18 @@ signal dungeon_completed
 @warning_ignore("unused_signal")
 signal room_reshuffled(from_floor: int, to_floor: int, target_slot: int, room_data: RoomData, overwritten_room: RoomData)
 
+## Dipanggil saat pemain membuka pintu ruangan di fase eksplorasi.
+@warning_ignore("unused_signal")
+signal door_opened
+
+## Dipanggil saat pemain menerima weapon atau potion dari altar.
+@warning_ignore("unused_signal")
+signal altar_reward_received
+
+## Dipanggil saat pemain menerima debuff dari altar.
+@warning_ignore("unused_signal")
+signal altar_debuff_received
+
 ## Dipanggil saat status ketersediaan forfeit berubah pada pemain di lantai aktif.
 @warning_ignore("unused_signal")
 signal forfeit_state_changed(can_forfeit: bool, remaining_forfeits: int)
@@ -181,6 +193,14 @@ signal shield_used()
 ## [param damage]: Jumlah damage yang diterima.
 @warning_ignore("unused_signal")
 signal hit_taken(target: Node, damage: int)
+
+## Dipanggil saat entitas yang memiliki shield/block terkena hit tanpa pecah.
+@warning_ignore("unused_signal")
+signal shield_hit(target: Node)
+
+## Dipanggil saat shield/block milik entitas pecah menjadi 0 akibat hit.
+@warning_ignore("unused_signal")
+signal shield_broken(target: Node)
 
 ## Dipanggil saat efek DoT status aktif pada target di siklus giliran.
 @warning_ignore("unused_signal")

@@ -87,7 +87,7 @@ func _start_player_turn() -> void:
 	enemy_handler.update_enemy_intents()
 	
 	battle_ui.show_turn_banner("PLAYER TURN")
-	battle_ui._on_player_turn_started()
+	Events.player_turn_started.emit()
 	
 	# Player reset block & mana, lalu menarik kartu
 	PlayerHandler.start_turn()

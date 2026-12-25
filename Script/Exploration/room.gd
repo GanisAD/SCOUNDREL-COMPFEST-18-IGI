@@ -153,7 +153,11 @@ func _on_prompt_yes_confirmed(payload = null) -> void:
 
 func _on_loot_button_pressed(item: ItemData) -> void:
 	# Memanggil sinyal atau langsung ke PlayerHandler
-	PlayerHandler.add_item_to_inventory(item)
+	if PlayerHandler.add_item_to_inventory(item):
+		if item is DebuffData:
+			Events.altar_debuff_received.emit()
+		elif item is WeaponData or item is PotionData:
+			Events.altar_reward_received.emit()
 	
 	if current_room_data:
 		current_room_data.is_altar_used = true

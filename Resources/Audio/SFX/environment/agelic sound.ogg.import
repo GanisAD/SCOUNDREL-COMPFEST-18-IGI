@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://5tamcg67snxg"
+path="res://.godot/imported/agelic sound.ogg-b79f6b7036d2a2aea4c04df5bed74e48.oggvorbisstr"
+
+[deps]
+
+source_file="res://Resources/Audio/SFX/environment/agelic sound.ogg"
+dest_files=["res://.godot/imported/agelic sound.ogg-b79f6b7036d2a2aea4c04df5bed74e48.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

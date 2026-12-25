@@ -93,6 +93,11 @@ func take_damage(amount: int, bleeding_bonus: int = 0) -> void:
 	var block_before: int = character_stats.block
 	# Lemparkan kalkulasi matematika damage ke resource stats
 	character_stats.take_damage(amount)
+	if block_before > 0 and amount > 0:
+		if character_stats.block <= 0:
+			Events.shield_broken.emit(self)
+		else:
+			Events.shield_hit.emit(self)
 	var blocked_amount: int = mini(block_before, amount)
 	spawn_damage_text(amount, bleeding_bonus, blocked_amount)
 	

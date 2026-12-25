@@ -3,10 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://tbf4vhyrl8mg" path="res://Resources/Card/Icon/WarScythe.png" id="1_pt5vq"]
 [ext_resource type="Script" uid="uid://bq60yclouik42" path="res://Script/Inventory/Item/weapon_data.gd" id="1_weapon"]
 [ext_resource type="Resource" path="res://Data/Weapon/Scythe/scytheDeck.tres" id="2_deck"]
+[ext_resource type="AudioStream" uid="uid://c5eskgcb3t6jf" path="res://Resources/Audio/SFX/weapons/scythe.ogg" id="3_scythe_sfx"]
 
 [resource]
 script = ExtResource("1_weapon")
 weapon_type = "Scythe"
+attack_sfx = ExtResource("3_scythe_sfx")
 weapon_deck = ExtResource("2_deck")
 id = "scythe"
 name = "Scythe"

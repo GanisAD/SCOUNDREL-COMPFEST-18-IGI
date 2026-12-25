@@ -43,6 +43,7 @@ func _on_door_selected(selected_room: RoomInstance, index: int) -> void:
 		if door:
 			door.set_door_state(Door.State.DISABLED)
 	
+	Events.door_opened.emit()
 	GameManager.record_room_explored()
 	GameManager.enter_room(selected_room, index)
 

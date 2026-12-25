@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bbjyes1c7yh74" path="res://Resources/Room/altar-diamond.png" id="4_pjeqn"]
 [ext_resource type="Script" uid="uid://ce80wgc1k54br" path="res://Script/Exploration/Room/altar.gd" id="4_qu8co"]
 [ext_resource type="Script" uid="uid://b00hexssfi3fm" path="res://Script/UI/prompt_panel_ui.gd" id="6_u15md"]
+[ext_resource type="Script" uid="uid://bacju5ksgja7j" path="res://Script/Game_System/audio_manager.gd" id="7_audio_mgr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rloqt"]
 font_size = 64
@@ -22,6 +23,10 @@ offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("1_6twpi")
+
+[node name="AudioManager" type="Node" parent="." unique_id=1514159377]
+script = ExtResource("7_audio_mgr")
+metadata/_custom_type_script = "uid://bacju5ksgja7j"
 
 [node name="RoomBG" type="TextureRect" parent="." unique_id=1515759714]
 layout_mode = 1

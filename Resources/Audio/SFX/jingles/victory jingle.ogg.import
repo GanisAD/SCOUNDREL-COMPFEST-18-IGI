@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cce1i6t66dvlo"
+path="res://.godot/imported/victory jingle.ogg-25b86f5e4a250c82fc15367464f4fc8b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Resources/Audio/SFX/jingles/victory jingle.ogg"
+dest_files=["res://.godot/imported/victory jingle.ogg-25b86f5e4a250c82fc15367464f4fc8b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

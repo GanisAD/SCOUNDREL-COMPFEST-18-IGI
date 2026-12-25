@@ -25,7 +25,7 @@ extends Node
 
 @export_group("Combat Audio Cues")
 ## Suara saat giliran pemain dimulai.
-@export var sfx_turn_player_start: AudioStream
+@export var sfx_turn_player_start: AudioStream = preload("res://Resources/Audio/SFX/combat/player turn.ogg")
 ## Suara saat giliran musuh dimulai.
 @export var sfx_turn_enemy_start: AudioStream
 ## Suara saat seluruh musuh dikalahkan (Kemenangan).
@@ -40,13 +40,19 @@ extends Node
 @export_group("Exploration Audio Cues")
 ## Suara SFX ketika berpindah lantai.
 @export var sfx_elevator: AudioStream
+## Suara SFX ketika membuka pintu ruangan.
+@export var sfx_door: AudioStream = preload("res://Resources/Audio/SFX/environment/door.ogg")
+## Suara SFX ketika mendapat potion atau weapon dari altar.
+@export var sfx_angelic_sound: AudioStream = preload("res://Resources/Audio/SFX/environment/agelic sound.ogg")
+## Suara SFX ketika mendapat debuff dari altar.
+@export var sfx_void_sound: AudioStream = preload("res://Resources/Audio/SFX/environment/void sound.ogg")
 
 @export_group("Exploration Fight Cues")
 ## Suara SFX ketika menggunakan kartu senjata.
 @export var sfx_weapon: AudioStream
 
 ## Suara SFX serangan bare hand.
-@export var sfx_bare_hand: AudioStream = preload("res://Resources/Audio/SFX/punch/punch.ogg")
+@export var sfx_bare_hand: AudioStream = preload("res://Resources/Audio/SFX/weapons/punch.ogg")
 
 ## Suara SFX ketika menggunakan kartu potion.
 @export var sfx_potion: AudioStream
@@ -56,6 +62,10 @@ extends Node
 
 ## Suara SFX ketika menerima damage/memberikan damage.
 @export var sfx_hit: AudioStream
+## Suara SFX ketika entitas dengan shield terkena hit tanpa pecah.
+@export var sfx_shield_hit: AudioStream = preload("res://Resources/Audio/SFX/combat/shield get hit.ogg")
+## Suara SFX ketika shield entitas pecah.
+@export var sfx_armor_crack: AudioStream = preload("res://Resources/Audio/SFX/combat/armor crack.ogg")
 
 
 @export_group("Golem Enemy SFX")
@@ -82,7 +92,9 @@ extends Node
 
 @export_group("Weapon Attack SFX")
 ## Suara serangan Wooden Club.
-@export var sfx_club_attack: AudioStream = preload("res://Resources/Audio/SFX/ClubSfx/ClubAtk.ogg")
+@export var sfx_club_attack: AudioStream = preload("res://Resources/Audio/SFX/weapons/HeavySwing1.ogg")
+## Suara serangan Scythe.
+@export var sfx_scythe_attack: AudioStream = preload("res://Resources/Audio/SFX/weapons/scythe.ogg")
 
 
 # ==========================================
@@ -134,17 +146,29 @@ func _connect_event_bus() -> void:
 	Events.combat_victory.connect(func(): play_sfx(sfx_victory))
 	#Events.ui_button_clicked.connect(func(): play_sfx(sfx_button_click))
 
-	Events.floor_changed.connect(func(_current_floor: int, _max_floor: int): play_sfx(sfx_elevator))
+	Events.floor_changed.connect(func(_current_floor: int, _max_floor: int): play_persistent_sfx(sfx_elevator))
+	Events.door_opened.connect(func(): play_persistent_sfx(sfx_door))
+	Events.altar_reward_received.connect(func(): play_persistent_sfx(sfx_angelic_sound))
+	Events.altar_debuff_received.connect(func(): play_persistent_sfx(sfx_void_sound))
 	
 	Events.weapon_used.connect(func(weapon: WeaponData):
 		var stream: AudioStream = sfx_bare_hand if sfx_bare_hand else sfx_weapon
 		if weapon:
-			stream = weapon.attack_sfx if weapon.attack_sfx else sfx_weapon
-		play_sfx(stream)
+			if weapon.attack_sfx:
+				stream = weapon.attack_sfx
+			elif weapon.weapon_type == "Club":
+				stream = sfx_club_attack
+			elif weapon.weapon_type == "Scythe":
+				stream = sfx_scythe_attack
+			else:
+				stream = sfx_weapon
+		play_sfx(stream, randf_range(0.95, 1.05))
 	)
 	Events.potion_used.connect(func(): play_sfx(sfx_potion, randf_range(0.95, 1.05)))
 	Events.shield_used.connect(func(): play_sfx(sfx_shield, randf_range(0.95, 1.05)))
 	Events.hit_taken.connect(func(): play_sfx(sfx_hit))
+	Events.shield_hit.connect(func(_target: Node): play_sfx(sfx_shield_hit, randf_range(0.95, 1.05)))
+	Events.shield_broken.connect(func(_target: Node): play_sfx(sfx_armor_crack, randf_range(0.95, 1.05)))
 	
 	# Audio cues musuh (Skeleton) menggunakan audio yang sama dengan player namun dengan pitch lebih rendah (suara lebih dalam)
 	Events.enemy_attack_used.connect(func():
@@ -199,6 +223,24 @@ func play_sfx(stream: AudioStream, pitch_scale: float = 1.0, volume_db: float = 
 	fallback_player.pitch_scale = pitch_scale
 	fallback_player.volume_db = volume_db
 	fallback_player.play()
+
+## Memutar SFX yang tetap hidup melewati perpindahan scene (mis. door, altar, elevator).
+func play_persistent_sfx(stream: AudioStream, pitch_scale: float = 1.0, volume_db: float = 0.0) -> void:
+	if not stream or not is_inside_tree():
+		return
+	var root := get_tree().root
+	if not root:
+		play_sfx(stream, pitch_scale, volume_db)
+		return
+	var player := AudioStreamPlayer.new()
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	player.bus = "SFX" if AudioServer.get_bus_index("SFX") != -1 else "Master"
+	player.stream = stream
+	player.pitch_scale = pitch_scale
+	player.volume_db = volume_db
+	root.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
 
 ## Memutar musik latar belakang (BGM).
 ## [param stream]: Resource file musik.
@@ -256,7 +298,9 @@ func _on_card_played(card: Card) -> void:
 						stream = equipped_weapon.attack_sfx
 					elif equipped_weapon.weapon_type == "Club":
 						stream = sfx_club_attack
-
+					elif equipped_weapon.weapon_type == "Scythe":
+						stream = sfx_scythe_attack
+`
 			if not stream:
 				stream = sfx_weapon if sfx_weapon else sfx_bare_hand
 			play_sfx(stream, randf_range(0.95, 1.05))
