@@ -1,4 +1,4 @@
-## Komponen UI generik (reusable) untuk menampilkan Health Bar dan Armor/Block.
+## Komponen UI generik (reusable) untuk menampilkan Health Bar, Armor/Block, dan Status aktif.
 ## Digunakan bersama oleh Player HUD di BattleUI maupun melekat pada setiap instance musuh (Enemy).
 ## Bekerja secara reaktif dengan mendengarkan sinyal stats_changed dari resource Stats.
 class_name StatsUI
@@ -8,14 +8,15 @@ extends Control
 var stats: Stats : set = set_stats
 
 @export var hide_block_when_zero: bool = true
+@export var status_icon_scene: PackedScene = preload("res://Scene/Components/UI/status_icon_ui.tscn")
 
 @onready var hp_bar: Range = $HPBar
 @onready var hp_label: Label = get_node_or_null("HPLabel") if has_node("HPLabel") else (get_node_or_null("HPBar/HPLabel") if has_node("HPBar/HPLabel") else null)
 @onready var block_container: Control = get_node_or_null("BlockContainer")
 @onready var block_label: Label = get_node_or_null("BlockContainer/BlockLabel") if has_node("BlockContainer/BlockLabel") else get_node_or_null("BlockLabel")
-@onready var strength_label: Label = find_child("StrengthLabel", true, false) as Label
-@onready var weakness_label: Label = find_child("WeaknessLabel", true, false) as Label
-@onready var charge_label: Label = find_child("ChargeLabel", true, false) as Label
+@onready var status_container: HBoxContainer = get_node_or_null("%StatusContainer") as HBoxContainer
+
+var _status_icons: Dictionary = {}
 
 func _ready() -> void:
 	# Memastikan UI diperbarui begitu node siap di Scene Tree
@@ -24,9 +25,12 @@ func _ready() -> void:
 func set_stats(value: Stats) -> void:
 	if stats and stats.stats_changed.is_connected(update_hud):
 		stats.stats_changed.disconnect(update_hud)
-		
+
+	if stats != value:
+		_clear_status_icons()
+
 	stats = value
-	
+
 	if stats:
 		if not stats.stats_changed.is_connected(update_hud):
 			stats.stats_changed.connect(update_hud)
@@ -63,12 +67,41 @@ func update_hud() -> void:
 		if mana_label:
 			var max_mana_val = stats.max_mana if "max_mana" in stats else 3
 			mana_label.text = "Mana: %d / %d" % [stats.mana, max_mana_val]
-			
-	if strength_label and "strength_stacks" in stats:
-		strength_label.text = "Strength: %d" % stats.strength_stacks
-		
-	if weakness_label and "weakened_stacks" in stats:
-		weakness_label.text = "Weakness: %d" % stats.weakened_stacks
-		
-	if charge_label and "charge_stacks" in stats:
-		charge_label.text = "Charge: %d" % stats.charge_stacks
+
+	_update_status_icons()
+
+func _update_status_icons() -> void:
+	if not status_container or not status_icon_scene:
+		return
+
+	var active_ids: Dictionary = {}
+	for status_id in stats.active_statuses.keys():
+		var entry: Dictionary = stats.active_statuses[status_id]
+		var data: StatusData = entry.get("data") as StatusData
+		var stacks: int = int(entry.get("stacks", 0))
+		if data == null or stacks <= 0:
+			continue
+
+		active_ids[status_id] = true
+		var icon_ui: StatusIconUI = _status_icons.get(status_id) as StatusIconUI
+		if icon_ui == null or not is_instance_valid(icon_ui):
+			icon_ui = status_icon_scene.instantiate() as StatusIconUI
+			if icon_ui == null:
+				continue
+			status_container.add_child(icon_ui)
+			_status_icons[status_id] = icon_ui
+		icon_ui.setup(data, stacks)
+
+	for cached_id in _status_icons.keys():
+		if not active_ids.has(cached_id):
+			var stale_icon: Node = _status_icons[cached_id]
+			if is_instance_valid(stale_icon):
+				stale_icon.queue_free()
+			_status_icons.erase(cached_id)
+
+func _clear_status_icons() -> void:
+	for cached_id in _status_icons.keys():
+		var stale_icon: Node = _status_icons[cached_id]
+		if is_instance_valid(stale_icon):
+			stale_icon.queue_free()
+	_status_icons.clear()

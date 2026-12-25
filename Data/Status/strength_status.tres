@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StrengthStatusData" format=3 uid="uid://cwqlbet4savgj"]
+
+[ext_resource type="Texture2D" uid="uid://7hahuc2kfap6" path="res://Resources/Card/Icon/strenght wo bg(1).png" id="1_8qfgb"]
+[ext_resource type="Script" path="res://Script/Entity/Stats/strength_status_data.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"strength"
+display_name = "Strength"
+icon = ExtResource("1_8qfgb")
+type = 0
+bypasses_block = false

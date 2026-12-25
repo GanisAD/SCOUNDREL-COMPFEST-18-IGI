@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Script/UI/floating_text.gd" id="1_fct"]
+
+[node name="FloatingText" type="Node2D"]
+z_index = 50
+script = ExtResource("1_fct")
+
+[node name="Label" type="RichTextLabel" parent="."]
+offset_left = -120.0
+offset_top = -24.0
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+bbcode_enabled = true
+text = "[center]0[/center]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0

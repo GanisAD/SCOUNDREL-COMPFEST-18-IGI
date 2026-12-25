@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cvj7hm7kc6gqc"]
 
 [ext_resource type="Script" uid="uid://cb174yrmvit1" path="res://Script/Entity/Enemy/enemy.gd" id="1_ls6l5"]
 [ext_resource type="Script" uid="uid://c5bwrfkctlenp" path="res://Script/UI/stats_ui.gd" id="2_ce4ot"]
@@ -35,21 +35,21 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="Enemy" type="Area2D"]
+[node name="Enemy" type="Area2D" unique_id=1724141113]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_ls6l5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403129662]
 shape = SubResource("RectangleShape2D_base")
 
-[node name="Arrow" type="Sprite2D" parent="."]
+[node name="Arrow" type="Sprite2D" parent="." unique_id=701870612]
 position = Vector2(272, 0)
 scale = Vector2(-21.964033, -24.097158)
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2085467960]
 
-[node name="IntentUI" type="HBoxContainer" parent="."]
+[node name="IntentUI" type="HBoxContainer" parent="." unique_id=337272175]
 offset_left = -104.0
 offset_top = -314.0
 offset_right = 80.0
@@ -57,19 +57,19 @@ offset_bottom = -254.0
 alignment = 1
 script = ExtResource("3_j5lal")
 
-[node name="Icon" type="TextureRect" parent="IntentUI"]
+[node name="Icon" type="TextureRect" parent="IntentUI" unique_id=1211214400]
 custom_minimum_size = Vector2(60, 40)
 layout_mode = 2
 texture = ExtResource("4_m4gqk")
 expand_mode = 1
 
-[node name="Number" type="Label" parent="IntentUI"]
+[node name="Number" type="Label" parent="IntentUI" unique_id=777459754]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "6"
 vertical_alignment = 1
 
-[node name="StatsUI" type="Panel" parent="."]
+[node name="StatsUI" type="Panel" parent="." unique_id=670593045]
 offset_left = -150.0
 offset_top = 123.0
 offset_right = 150.0
@@ -77,7 +77,7 @@ offset_bottom = 228.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_stats_panel")
 script = ExtResource("2_ce4ot")
 
-[node name="HPBar" type="ProgressBar" parent="StatsUI"]
+[node name="HPBar" type="ProgressBar" parent="StatsUI" unique_id=1315119201]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 10.0
@@ -88,7 +88,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
 value = 50.0
 show_percentage = false
 
-[node name="HPLabel" type="Label" parent="StatsUI/HPBar"]
+[node name="HPLabel" type="Label" parent="StatsUI/HPBar" unique_id=1654206710]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -102,7 +102,7 @@ text = "50 / 50"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BlockContainer" type="HBoxContainer" parent="StatsUI"]
+[node name="BlockContainer" type="HBoxContainer" parent="StatsUI" unique_id=635372750]
 visible = false
 layout_mode = 0
 offset_left = 12.0
@@ -111,14 +111,14 @@ offset_right = 262.0
 offset_bottom = 68.0
 theme_override_constants/separation = 6
 
-[node name="Icon" type="TextureRect" parent="StatsUI/BlockContainer"]
+[node name="Icon" type="TextureRect" parent="StatsUI/BlockContainer" unique_id=1767499726]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("5_shield")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BlockLabel" type="Label" parent="StatsUI/BlockContainer"]
+[node name="BlockLabel" type="Label" parent="StatsUI/BlockContainer" unique_id=2046293944]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -126,35 +126,12 @@ theme_override_font_sizes/font_size = 18
 text = "0"
 vertical_alignment = 1
 
-[node name="StatusContainer" type="HBoxContainer" parent="StatsUI"]
+[node name="StatusContainer" type="HBoxContainer" parent="StatsUI" unique_id=76788993]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
-offset_top = 72.0
+offset_top = 71.0
 offset_right = 292.0
-offset_bottom = 98.0
-theme_override_constants/separation = 10
+offset_bottom = 103.0
+theme_override_constants/separation = 6
 alignment = 1
-
-[node name="StrengthLabel" type="Label" parent="StatsUI/StatusContainer"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-text = "Strength: 0"
-vertical_alignment = 1
-
-[node name="WeaknessLabel" type="Label" parent="StatsUI/StatusContainer"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-text = "Weakness: 0"
-vertical_alignment = 1
-
-[node name="ChargeLabel" type="Label" parent="StatsUI/StatusContainer"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 14
-text = "Charge: 0"
-vertical_alignment = 1

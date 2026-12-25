@@ -182,6 +182,10 @@ signal shield_used()
 @warning_ignore("unused_signal")
 signal hit_taken(target: Node, damage: int)
 
+## Dipanggil saat efek DoT status aktif pada target di siklus giliran.
+@warning_ignore("unused_signal")
+signal status_dot_triggered(target: Node, status_id: StringName, damage: int)
+
 ## Dipanggil saat Golem melakukan serangan.
 @warning_ignore("unused_signal")
 signal golem_attack_used(golem: Enemy)

@@ -1,14 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bepe507jhhyto"]
 
 [ext_resource type="Script" uid="uid://bh60cpy5uy2yt" path="res://Script/Entity/Enemy/enemy_action_picker.gd" id="1_picker"]
 [ext_resource type="Script" uid="uid://cy6rkfoqhnhgi" path="res://Script/Entity/Enemy/Action/enemy_attack.gd" id="2_attack"]
 [ext_resource type="Resource" uid="uid://cruxt8ofgn1eq" path="res://Script/Entity/Enemy/Intent/attackIntent.tres" id="3_attack_intent"]
 
-[node name="QueenAI" type="Node"]
+[node name="QueenAI" type="Node" unique_id=1198871454]
 script = ExtResource("1_picker")
 
-[node name="InstantKillAttack" type="Node" parent="."]
+[node name="InstantKillAttack" type="Node" parent="." unique_id=1369348267]
 script = ExtResource("2_attack")
 damage = 9999999
 intent = ExtResource("3_attack_intent")
-weight = 1.0

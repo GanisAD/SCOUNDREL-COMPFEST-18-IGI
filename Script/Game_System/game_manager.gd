@@ -29,11 +29,11 @@ var last_entered_door_index: int = -1
 var room_pool_manager: RoomPoolManager = null
 
 # --- DATA PINTU YANG AKTIF ---
-var active_doors_data: Array[RoomData] = []
+var active_doors_data: Array[RoomInstance] = []
 var active_doors_states: Array[Door.State] = []
 
 # --- DATA RUANGAN AKTIF ---
-var current_room_data: RoomData = null
+var current_room_data: RoomInstance = null
 var current_encounter: Array[EnemyStats] = []
 
 func _ready() -> void:
@@ -128,15 +128,15 @@ func start_new_run() -> void:
 	print("New Run Started with Room Pooling!")
 
 ## Menyimpan data ruangan terpilih dan berpindah ke scene tujuan
-func enter_room(room_data: RoomData, door_index: int = -1) -> void:
-	current_room_data = room_data
+func enter_room(room_instance: RoomInstance, door_index: int = -1) -> void:
+	current_room_data = room_instance
 	last_entered_door_index = door_index
 	
 	if door_index >= 0 and door_index < active_doors_states.size():
 		active_doors_states[door_index] = Door.State.DISABLED
 	
-	if current_room_data == null:
-		push_warning("GameManager: Enter room dipanggil tanpa RoomData!")
+	if current_room_data == null or current_room_data.base_data == null:
+		push_warning("GameManager: Enter room dipanggil tanpa RoomInstance yang valid!")
 		return
 		
 	SceneManager.change_scene(SceneManager.SceneID.ROOM_EVENT)
@@ -156,27 +156,28 @@ func forfeit_current_room() -> bool:
 	if last_entered_door_index >= 0 and last_entered_door_index < active_doors_states.size():
 		active_doors_states[last_entered_door_index] = Door.State.DISABLED
 	
-	var forfeited_room = current_room_data
-	if forfeited_room and room_pool_manager:
+	var forfeited_room: RoomInstance = current_room_data
+	if forfeited_room and forfeited_room.base_data and room_pool_manager:
 		if current_floor < max_floor:
 			var reshuffle_result = room_pool_manager.reshuffle_room_to_future(forfeited_room, current_floor, max_floor)
 			if reshuffle_result.get("success", false):
 				var target_floor = reshuffle_result["target_floor"]
 				var target_slot = reshuffle_result["target_slot"]
-				var overwritten = reshuffle_result["overwritten_room"]
+				var overwritten: RoomInstance = reshuffle_result["overwritten_room"]
+				var overwritten_data: RoomData = overwritten.base_data if overwritten else null
 				print("GameManager: Room '%s' di-reshuffle dari Lt.%d ke Lt.%d slot %d (menimpa '%s')" % [
-					forfeited_room.room_name,
+					forfeited_room.base_data.room_name,
 					current_floor,
 					target_floor,
 					target_slot,
-					overwritten.room_name if overwritten else "Empty"
+					overwritten_data.room_name if overwritten_data else "Empty"
 				])
 				Events.room_reshuffled.emit(
 					current_floor,
 					target_floor,
 					target_slot,
-					forfeited_room,
-					overwritten
+					forfeited_room.base_data,
+					overwritten_data
 				)
 		else:
 			print("GameManager: Forfeit di lantai maksimum (%d). Ruangan langsung dihapus." % current_floor)

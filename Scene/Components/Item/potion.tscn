@@ -12,7 +12,6 @@ outline_color = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 3
 anchors_preset = 0
-mouse_filter = 0
 mouse_default_cursor_shape = 2
 script = ExtResource("1_332kh")
 

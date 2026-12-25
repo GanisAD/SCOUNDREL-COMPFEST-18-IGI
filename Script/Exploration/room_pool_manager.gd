@@ -19,7 +19,7 @@ const DEFAULT_ROOM_PATHS: Dictionary = {
 
 ## Mapping lantai ke daftar RoomData:
 ## Key: int (nomor lantai 1..max_floor)
-## Value: Array[RoomData] (panjang ROOMS_PER_FLOOR)
+## Value: Array[RooomInstance] (panjang ROOMS_PER_FLOOR)
 var floor_rooms_pool: Dictionary = {}
 
 ## Pool kustom per tier / segmen (opsional, untuk level segmentation di masa depan):
@@ -69,25 +69,25 @@ func generate_run_pool(max_floor: int = DEFAULT_MAX_FLOOR) -> void:
 	_generate_default_52_deck(max_floor)
 
 ## Mengambil daftar RoomData untuk lantai tertentu
-func get_floor_rooms(floor_number: int) -> Array[RoomData]:
+func get_floor_rooms(floor_number: int) -> Array[RoomInstance]:
 	if floor_rooms_pool.has(floor_number):
 		var rooms: Array = floor_rooms_pool[floor_number]
-		var typed_rooms: Array[RoomData] = []
+		var typed_rooms: Array[RoomInstance] = []
 		for r in rooms:
-			if r is RoomData:
+			if r is RoomInstance:
 				typed_rooms.append(r)
 		return typed_rooms
 
 	# Fallback aman jika lantai belum terdaftar (resilience)
 	push_warning("RoomPoolManager: Lantai %d belum ada di pool! Membuat fallback 4 ruangan." % floor_number)
-	var fallback_rooms: Array[RoomData] = _create_fallback_floor_rooms()
+	var fallback_rooms: Array[RoomInstance] = _create_fallback_floor_rooms()
 	floor_rooms_pool[floor_number] = fallback_rooms
 	return fallback_rooms
 
 ## Melakukan reshuffle ruangan yang di-forfeit ke lantai masa depan (future floor).
 ## Menimpa (overwrite) salah satu slot ruangan di lantai target.
 ## Mengembalikan dictionary status hasil reshuffle.
-func reshuffle_room_to_future(room: RoomData, current_floor: int, max_floor: int = DEFAULT_MAX_FLOOR) -> Dictionary:
+func reshuffle_room_to_future(room: RoomInstance, current_floor: int, max_floor: int = DEFAULT_MAX_FLOOR) -> Dictionary:
 	var result := {
 		"success": false,
 		"reason": "",
@@ -114,7 +114,7 @@ func reshuffle_room_to_future(room: RoomData, current_floor: int, max_floor: int
 
 	var target_rooms: Array = floor_rooms_pool[target_floor]
 	var target_slot: int = randi_range(0, target_rooms.size() - 1)
-	var overwritten: RoomData = target_rooms[target_slot]
+	var overwritten: RoomInstance = target_rooms[target_slot]
 
 	# Lakukan penimpaan data (overwrite)
 	target_rooms[target_slot] = room
@@ -137,14 +137,16 @@ func _generate_from_master_deck(deck: Array[RoomData], max_floor: int) -> void:
 
 	var index: int = 0
 	for floor_num in range(1, max_floor + 1):
-		var floor_rooms: Array[RoomData] = []
+		var floor_rooms: Array[RoomInstance] = []
 		for _s in range(ROOMS_PER_FLOOR):
+			var chosen_data: RoomData
 			if index < shuffled.size():
-				floor_rooms.append(shuffled[index])
+				chosen_data = shuffled[index]
 				index += 1
 			else:
 				# Jika kartu habis, ambil acak dari deck
-				floor_rooms.append(shuffled.pick_random())
+				chosen_data = shuffled.pick_random()
+			floor_rooms.append(RoomInstance.new(chosen_data))
 		floor_rooms_pool[floor_num] = floor_rooms
 
 func _has_segmented_pools() -> bool:
@@ -153,13 +155,13 @@ func _has_segmented_pools() -> bool:
 func _generate_from_segmented_tiers(max_floor: int) -> void:
 	for floor_num in range(1, max_floor + 1):
 		var source_tier: Array[RoomData] = _get_pool_for_floor_segment(floor_num)
-		var floor_rooms: Array[RoomData] = []
+		var floor_rooms: Array[RoomInstance] = []
 
 		if source_tier.is_empty():
 			floor_rooms = _create_fallback_floor_rooms()
 		else:
 			for _s in range(ROOMS_PER_FLOOR):
-				floor_rooms.append(source_tier.pick_random())
+				floor_rooms.append(RoomInstance.new(source_tier.pick_random()))
 
 		floor_rooms_pool[floor_num] = floor_rooms
 
@@ -193,21 +195,24 @@ func _generate_default_52_deck(max_floor: int) -> void:
 
 	var card_index: int = 0
 	for floor_num in range(1, max_floor + 1):
-		var floor_rooms: Array[RoomData] = []
+		var floor_rooms: Array[RoomInstance] = []
 		for _s in range(ROOMS_PER_FLOOR):
+			var chosen_data: RoomData
 			if card_index < deck.size():
-				floor_rooms.append(deck[card_index])
+				chosen_data = deck[card_index]
 				card_index += 1
 			else:
-				floor_rooms.append(deck.pick_random())
+				chosen_data = deck.pick_random()
+			floor_rooms.append(RoomInstance.new(chosen_data))
 		floor_rooms_pool[floor_num] = floor_rooms
 
-func _create_fallback_floor_rooms() -> Array[RoomData]:
-	var rooms: Array[RoomData] = []
+func _create_fallback_floor_rooms() -> Array[RoomInstance]:
+	var rooms: Array[RoomInstance] = []
 	var available = _cached_default_rooms.values()
 	if available.is_empty():
 		return rooms
 
 	for _i in range(ROOMS_PER_FLOOR):
-		rooms.append(available.pick_random())
+		var chosen_data: RoomData = available.pick_random()
+		rooms.append(RoomInstance.new(chosen_data))
 	return rooms

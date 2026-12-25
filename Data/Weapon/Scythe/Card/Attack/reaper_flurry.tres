@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dkknodrrody1c"]
+
+[ext_resource type="Script" uid="uid://dvyj2b2cpwx8y" path="res://Script/Effect/effect.gd" id="1_effect"]
+[ext_resource type="Script" uid="uid://ccso1xnryn254" path="res://Script/Effect/damageEffect.gd" id="2_damage"]
+[ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="4_card"]
+
+[sub_resource type="Resource" id="Resource_damage"]
+script = ExtResource("2_damage")
+amount = 2
+repeats = 3
+
+[resource]
+script = ExtResource("4_card")
+id = "reaper_flurry"
+description = "Deal 2 damage 3 times to all enemies."
+target = 2
+cost = 2
+effects = Array[ExtResource("1_effect")]([SubResource("Resource_damage")])

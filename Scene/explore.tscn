@@ -15,9 +15,6 @@
 [sub_resource type="LabelSettings" id="LabelSettings_n3gve"]
 font_size = 49
 
-[sub_resource type="LabelSettings" id="LabelSettings_cip7p"]
-font_size = 63
-
 [node name="Explore" type="Node2D" unique_id=554458340 node_paths=PackedStringArray("elevator", "doors")]
 script = ExtResource("1_n3gve")
 elevator = NodePath("Elevator")
@@ -106,7 +103,7 @@ max_value = 3.0
 step = 1.0
 show_percentage = false
 
-[node name="DurabilityText" type="Label" parent="CanvasLayer/WeaponSlotUI/DurabilityBar"]
+[node name="DurabilityText" type="Label" parent="CanvasLayer/WeaponSlotUI/DurabilityBar" unique_id=1793904443]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

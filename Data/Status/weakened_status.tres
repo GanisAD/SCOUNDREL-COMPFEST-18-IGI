@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeakenedStatusData" format=3 uid="uid://c4rmcy0ifxkx2"]
+
+[ext_resource type="Script" path="res://Script/Entity/Stats/weakened_status_data.gd" id="1_status"]
+[ext_resource type="Texture2D" uid="uid://so46dhwjig6c" path="res://Resources/Door/Spade.png" id="1_tvbjf"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"weakened"
+display_name = "Weakened"
+icon = ExtResource("1_tvbjf")
+bypasses_block = false
