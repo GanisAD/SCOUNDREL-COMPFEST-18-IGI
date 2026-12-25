@@ -38,11 +38,12 @@ func setup_doors_state() -> void:
 			if i < GameManager.active_doors_states.size():
 				doors[i].set_door_state(GameManager.active_doors_states[i])
 
-func _on_door_selected(selected_room: RoomData, index: int) -> void:
+func _on_door_selected(selected_room: RoomInstance, index: int) -> void:
 	for door in doors:
 		if door:
 			door.set_door_state(Door.State.DISABLED)
 	
+	Events.door_opened.emit()
 	GameManager.record_room_explored()
 	GameManager.enter_room(selected_room, index)
 

@@ -9,6 +9,8 @@ signal died
 
 ## Resource statistik musuh (EnemyStats) yang menentukan HP, Base Block, dan visual sprite.
 @export var stats: EnemyStats : set = set_enemy_stats
+## Scene Floating Combat Text yang dimunculkan setiap kali musuh menerima hit.
+@export var floating_text_scene: PackedScene = preload("res://Scene/Components/UI/floating_text.tscn")
 
 # [TAMBAHAN] Menyimpan aksi aktif yang direncanakan untuk giliran ini
 var current_action: EnemyAction : set = _set_current_action
@@ -25,6 +27,8 @@ var turns_taken: int = 0
 
 var base_sprite_scale: Vector2 = Vector2.ONE
 var base_modulate: Color = Color.WHITE
+var base_sprite_offset: Vector2 = Vector2.ZERO
+var _hit_tween: Tween
 
 func _ready() -> void:
 	add_to_group("enemies")
@@ -36,6 +40,7 @@ func _ready() -> void:
 	if sprite:
 		base_sprite_scale = sprite.scale
 		base_modulate = sprite.modulate
+		base_sprite_offset = sprite.offset
 		play_animation("idle")
 	
 	# Hubungkan sinyal internal Area2D untuk sistem hover aiming kartu
@@ -213,21 +218,71 @@ func _on_area_exited(area: Area2D) -> void:
 
 # --- LOGIKA DAMAGE & GAMEPLAY ---
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, bleeding_bonus: int = 0) -> void:
 	if not stats:
 		return
-		
+
+	var block_before: int = stats.block
 	stats.take_damage(amount)
+	if block_before > 0 and amount > 0:
+		if stats.block <= 0:
+			Events.shield_broken.emit(self)
+		else:
+			Events.shield_hit.emit(self)
+	var blocked_amount: int = mini(block_before, amount)
+	spawn_damage_text(amount, bleeding_bonus, blocked_amount)
 	_play_hit_effect()
 	
+	if stats.enemy_name == "Golem" and stats.health > 0:
+		Events.golem_hurt.emit(self)
+	
 	if stats.health <= 0:
+		if stats.enemy_name == "Golem":
+			Events.golem_defeated.emit(self)
 		died.emit()
 		queue_free()
 
+func spawn_floating_text(text: String, color: Color = Color.WHITE, is_bonus: bool = false) -> void:
+	if not floating_text_scene or not is_inside_tree():
+		return
+	var fct := floating_text_scene.instantiate() as FloatingText
+	if not fct:
+		return
+	get_tree().current_scene.add_child(fct)
+	var random_offset := Vector2(randf_range(-24.0, 24.0), randf_range(-16.0, 8.0))
+	fct.global_position = global_position + Vector2(0, -40) + random_offset
+	fct.setup(text, color, is_bonus)
+
+func spawn_damage_text(total: int, bleeding_bonus: int = 0, blocked_amount: int = 0) -> void:
+	if not floating_text_scene or not is_inside_tree():
+		return
+	var fct := floating_text_scene.instantiate() as FloatingText
+	if not fct:
+		return
+	get_tree().current_scene.add_child(fct)
+	var random_offset := Vector2(randf_range(-24.0, 24.0), randf_range(-16.0, 8.0))
+	fct.global_position = global_position + Vector2(0, -40) + random_offset
+	fct.setup_damage(total, bleeding_bonus, blocked_amount)
+
 func _play_hit_effect() -> void:
-	var tween = create_tween()
-	tween.tween_property(sprite, "modulate", Color.RED, 0.1)
-	tween.tween_property(sprite, "modulate", base_modulate, 0.1)
+	if not sprite:
+		return
+	if _hit_tween and _hit_tween.is_valid():
+		_hit_tween.kill()
+		sprite.modulate = base_modulate
+		sprite.offset = base_sprite_offset
+
+	_hit_tween = create_tween().set_parallel(true)
+	_hit_tween.bind_node(self)
+	_hit_tween.tween_property(sprite, "modulate", Color.RED, 0.08)
+	_hit_tween.chain().tween_property(sprite, "modulate", base_modulate, 0.12)
+
+	var shake_tween := create_tween()
+	shake_tween.bind_node(self)
+	var shake_dir := Vector2(randf_range(-8.0, 8.0), randf_range(-4.0, 4.0))
+	shake_tween.tween_property(sprite, "offset", base_sprite_offset + shake_dir, 0.05)
+	shake_tween.tween_property(sprite, "offset", base_sprite_offset - shake_dir * 0.5, 0.05)
+	shake_tween.tween_property(sprite, "offset", base_sprite_offset, 0.06)
 
 func add_block(amount: int) -> void:
 	if not stats:

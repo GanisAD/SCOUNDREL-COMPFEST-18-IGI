@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChargeStatusData" format=3]
+
+[ext_resource type="Script" path="res://Script/Entity/Stats/charge_status_data.gd" id="1_status"]
+[ext_resource type="Texture2D" uid="uid://dirpqli78h1f6" path="res://Resources/Card/Icon/club.jpg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"charge"
+display_name = "Charge"
+icon = ExtResource("2_icon")
+type = 0
+trigger_timing = 0
+decay_mode = 2
+deals_damage_on_trigger = false
+bypasses_block = false

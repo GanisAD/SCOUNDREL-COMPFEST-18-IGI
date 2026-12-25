@@ -37,8 +37,8 @@ func _get_enemy() -> Enemy:
 # 2. Orkestrasi Buff
 func perform_action(p_enemy: Enemy, _player: Node) -> void:
 	Events.enemy_buff_used.emit()
-	# Aturan Gameplay: Tambahkan buff strength
-	p_enemy.stats.strength_stacks += strength_amount
+	# Aturan Gameplay: Tambahkan buff strength melalui sistem status
+	p_enemy.stats.apply_status(Stats.STRENGTH_STATUS_RES, strength_amount)
 	already_used = true
 	
 	# Delegasi Visual: Minta musuh memutar visual buff dan tunggu sampai animasi tuntas

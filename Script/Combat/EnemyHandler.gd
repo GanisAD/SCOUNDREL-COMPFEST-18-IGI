@@ -94,7 +94,27 @@ func start_enemy_turn() -> void:
 	for enemy in turn_queue:
 		# Cek ulang validitas karena musuh bisa saja mati oleh efek racun/split
 		if is_instance_valid(enemy) and enemy in active_enemies:
+			if enemy.stats:
+				var dot_damage := enemy.stats.tick_statuses(StatusData.TriggerTiming.TURN_START)
+				if dot_damage > 0:
+					enemy._play_hit_effect()
+					if enemy.stats.health <= 0:
+						if enemy.stats.enemy_name == "Golem":
+							Events.golem_defeated.emit(enemy)
+						enemy.died.emit()
+						enemy.queue_free()
+						continue
 			await enemy.do_turn()
+			if is_instance_valid(enemy) and enemy.stats:
+				var end_dot_damage := enemy.stats.tick_statuses(StatusData.TriggerTiming.TURN_END)
+				if end_dot_damage > 0:
+					enemy._play_hit_effect()
+					if enemy.stats.health <= 0:
+						if enemy.stats.enemy_name == "Golem":
+							Events.golem_defeated.emit(enemy)
+						enemy.died.emit()
+						enemy.queue_free()
+						continue
 			await get_tree().create_timer(0.4).timeout
 	
 	enemy_turn_ended.emit()

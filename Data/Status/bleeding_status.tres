@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BleedingStatusData" format=3]
+
+[ext_resource type="Script" path="res://Script/Entity/Stats/bleeding_status_data.gd" id="1_status"]
+[ext_resource type="Texture2D" path="res://Resources/Card/Icon/WarScythe.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"bleeding"
+display_name = "Bleeding"
+icon = ExtResource("2_icon")
+type = 1
+trigger_timing = 2
+decay_mode = 1
+deals_damage_on_trigger = false
+bypasses_block = false

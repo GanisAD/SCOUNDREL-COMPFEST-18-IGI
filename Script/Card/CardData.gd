@@ -12,6 +12,7 @@ enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE}
 @export var name: String = "Nama Kartu"
 @export_multiline var description: String = "Deskripsi efek kartu."
 @export var icon: Texture2D
+@export var frame: Texture2D
 
 @export_group("Mekanik Kartu")
 @export var type: Type = Type.ATTACK
@@ -45,4 +46,4 @@ func apply_effects(targets: Array[Node], player: Node) -> void:
 		
 	for effect in effects:
 		if effect:
-			effect.execute(targets, player)
+			await effect.execute(targets, player)

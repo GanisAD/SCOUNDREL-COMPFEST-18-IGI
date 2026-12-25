@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://mapoflpensee"
+path="res://.godot/imported/armor crack.ogg-1ad4fa890efc161bc999880e3dfca9b0.oggvorbisstr"
+
+[deps]
+
+source_file="res://Resources/Audio/SFX/combat/armor crack.ogg"
+dest_files=["res://.godot/imported/armor crack.ogg-1ad4fa890efc161bc999880e3dfca9b0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

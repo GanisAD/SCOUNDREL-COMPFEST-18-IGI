@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://d3v8x6t5ps4ms" path="res://Script/Exploration/elevator.gd" id="3_lsfxy"]
 [ext_resource type="Texture2D" uid="uid://cyq1g32wtxqsf" path="res://Resources/Door/door-bg.png" id="4_lsfxy"]
 [ext_resource type="Script" uid="uid://bacju5ksgja7j" path="res://Script/Game_System/audio_manager.gd" id="5_4fj1r"]
-[ext_resource type="AudioStream" uid="uid://ush86j0df115" path="res://Resources/Audio/SFX/draw card/draw card sfx 3, credit oxidvideos.mp3" id="6_8wwn8"]
-[ext_resource type="AudioStream" uid="uid://cn31pgclsiewg" path="res://Resources/Audio/SFX/elevator/freesound_community-elevator-sound-99315.mp3" id="7_p4p60"]
+[ext_resource type="AudioStream" uid="uid://ush86j0df115" path="res://Resources/Audio/SFX/cards/draw card sfx 3, credit oxidvideos.mp3" id="6_8wwn8"]
+[ext_resource type="AudioStream" uid="uid://cn31pgclsiewg" path="res://Resources/Audio/SFX/environment/freesound_community-elevator-sound-99315.mp3" id="7_p4p60"]
 [ext_resource type="PackedScene" uid="uid://dx6e20mfym14u" path="res://Scene/bgm_manager.tscn" id="8_p4p60"]
 [ext_resource type="PackedScene" uid="uid://c4mlymrvbisoi" path="res://Scene/PauseMenu.tscn" id="9_cip7p"]
 [ext_resource type="Texture2D" uid="uid://y4ah81jupyp2" path="res://Resources/Card/Icon/sword.png" id="10_ke45g"]
@@ -14,9 +14,6 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_n3gve"]
 font_size = 49
-
-[sub_resource type="LabelSettings" id="LabelSettings_cip7p"]
-font_size = 63
 
 [node name="Explore" type="Node2D" unique_id=554458340 node_paths=PackedStringArray("elevator", "doors")]
 script = ExtResource("1_n3gve")
@@ -93,16 +90,28 @@ texture = ExtResource("10_ke45g")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="DurabilityLabel" type="Label" parent="CanvasLayer/WeaponSlotUI" unique_id=769576814]
+[node name="DurabilityBar" type="ProgressBar" parent="CanvasLayer/WeaponSlotUI" unique_id=769576814]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.047000002
 anchor_bottom = 0.163
-offset_left = 254.0
-offset_top = 19.0
-offset_right = 331.119
-offset_bottom = 83.017
-text = "0/3"
-label_settings = SubResource("LabelSettings_cip7p")
+offset_left = 195.0
+offset_top = 36.0
+offset_right = 375.0
+offset_bottom = 68.0
+max_value = 3.0
+step = 1.0
+show_percentage = false
+
+[node name="DurabilityText" type="Label" parent="CanvasLayer/WeaponSlotUI/DurabilityBar" unique_id=1793904443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1985372180 instance=ExtResource("9_cip7p")]

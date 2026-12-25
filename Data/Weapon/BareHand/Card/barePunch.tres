@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ccso1xnryn254" path="res://Script/Effect/damageEffect.gd" id="2_03qk2"]
 [ext_resource type="Script" uid="uid://pyfgi1lxe2mu" path="res://Script/Card/CardData.gd" id="2_scbsv"]
 [ext_resource type="Texture2D" uid="uid://cqv1n4wlj7x3m" path="res://Resources/Card/Icon/punch.jpg" id="3_03qk2"]
+[ext_resource type="Texture2D" uid="uid://bakamd7el7t3f" path="res://Resources/Card/Frame/face-card-diamond.png" id="3_tgd2m"]
 
 [sub_resource type="Resource" id="Resource_03qk2"]
 script = ExtResource("2_03qk2")
@@ -16,5 +17,6 @@ id = "1"
 name = "Bare Punch"
 description = "Attack enemy using your bare hand. Deal 3 damage"
 icon = ExtResource("3_03qk2")
+frame = ExtResource("3_tgd2m")
 effects = Array[ExtResource("1_kdh8l")]([SubResource("Resource_03qk2")])
 metadata/_custom_type_script = "uid://pyfgi1lxe2mu"

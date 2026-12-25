@@ -24,6 +24,7 @@ func _ready() -> void:
 	
 	# 1. SETUP STATUS PEMAIN AWAL
 	var battle_stats = character_stats.duplicate(true)
+	battle_stats.active_statuses = {}
 	current_battle_stats = battle_stats
 	battle_ui.initialize_player(battle_stats)
 	
@@ -31,7 +32,7 @@ func _ready() -> void:
 	if ph and ph.inventory_data:
 		battle_ui.initialize_inventory(ph.inventory_data)
 	
-	battle_stats.set_health(battle_stats.max_health)
+	battle_stats.set_health(GameManager.player_hp)
 	battle_stats.set_mana(battle_stats.max_mana)
 	battle_stats.stats_changed.connect(_on_player_stats_changed.bind(battle_stats))
 
@@ -85,8 +86,8 @@ func _start_player_turn() -> void:
 	# Musuh merencanakan & menampilkan Intent baru di atas kepala mereka
 	enemy_handler.update_enemy_intents()
 	
-	await battle_ui.show_turn_banner("PLAYER TURN")
-	battle_ui._on_player_turn_started()
+	battle_ui.show_turn_banner("PLAYER TURN")
+	Events.player_turn_started.emit()
 	
 	# Player reset block & mana, lalu menarik kartu
 	PlayerHandler.start_turn()
@@ -111,6 +112,7 @@ func _on_victory() -> void:
 	if is_battle_over:
 		return
 	is_battle_over = true
+	GameManager.current_encounter = []
 	
 	print("Victory! Semua musuh telah dikalahkan.")
 	if current_battle_stats:

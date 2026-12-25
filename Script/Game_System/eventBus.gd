@@ -141,6 +141,18 @@ signal dungeon_completed
 @warning_ignore("unused_signal")
 signal room_reshuffled(from_floor: int, to_floor: int, target_slot: int, room_data: RoomData, overwritten_room: RoomData)
 
+## Dipanggil saat pemain membuka pintu ruangan di fase eksplorasi.
+@warning_ignore("unused_signal")
+signal door_opened
+
+## Dipanggil saat pemain menerima weapon atau potion dari altar.
+@warning_ignore("unused_signal")
+signal altar_reward_received
+
+## Dipanggil saat pemain menerima debuff dari altar.
+@warning_ignore("unused_signal")
+signal altar_debuff_received
+
 ## Dipanggil saat status ketersediaan forfeit berubah pada pemain di lantai aktif.
 @warning_ignore("unused_signal")
 signal forfeit_state_changed(can_forfeit: bool, remaining_forfeits: int)
@@ -181,3 +193,31 @@ signal shield_used()
 ## [param damage]: Jumlah damage yang diterima.
 @warning_ignore("unused_signal")
 signal hit_taken(target: Node, damage: int)
+
+## Dipanggil saat entitas yang memiliki shield/block terkena hit tanpa pecah.
+@warning_ignore("unused_signal")
+signal shield_hit(target: Node)
+
+## Dipanggil saat shield/block milik entitas pecah menjadi 0 akibat hit.
+@warning_ignore("unused_signal")
+signal shield_broken(target: Node)
+
+## Dipanggil saat efek DoT status aktif pada target di siklus giliran.
+@warning_ignore("unused_signal")
+signal status_dot_triggered(target: Node, status_id: StringName, damage: int)
+
+## Dipanggil saat Golem melakukan serangan.
+@warning_ignore("unused_signal")
+signal golem_attack_used(golem: Enemy)
+
+## Dipanggil saat Golem menerima damage.
+@warning_ignore("unused_signal")
+signal golem_hurt(golem: Enemy)
+
+## Dipanggil saat Golem dikalahkan.
+@warning_ignore("unused_signal")
+signal golem_defeated(golem: Enemy)
+
+## Dipanggil saat Golem melakukan aksi shield.
+@warning_ignore("unused_signal")
+signal golem_shield_used(golem: Enemy)
