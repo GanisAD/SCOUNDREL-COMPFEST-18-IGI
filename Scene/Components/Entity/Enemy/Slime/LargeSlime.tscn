@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dmik8gjbodgla"]
+
+[ext_resource type="PackedScene" uid="uid://cvj7hm7kc6gqc" path="res://Scene/Components/Entity/Enemy/Enemy.tscn" id="1_1wffk"]
+[ext_resource type="Texture2D" uid="uid://dh2swreppf1fk" path="res://Resources/Entity/Enemy/Slimes.jpg" id="2_7r74a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_orxed"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7r74a")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Enemy" unique_id=1724141113 instance=ExtResource("1_1wffk")]
+
+[node name="Sprite2D" parent="." index="2" unique_id=2085467960]
+sprite_frames = SubResource("SpriteFrames_orxed")
