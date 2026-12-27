@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://dmksnvy5ik6k6"]
+
+[ext_resource type="Script" uid="uid://dyhlscpnv4y2a" path="res://Script/Entity/Stats/EnemyStats.gd" id="1_stats"]
+[ext_resource type="PackedScene" uid="uid://ch808l5k1fa84" path="res://Scene/Components/Entity/Enemy/Slime/SmallSlimeAI.tscn" id="2_ai"]
+[ext_resource type="Texture2D" uid="uid://dh2swreppf1fk" path="res://Resources/Entity/Enemy/Slimes.jpg" id="3_art"]
+[ext_resource type="PackedScene" uid="uid://camtxf3bxolq2" path="res://Scene/Components/Entity/Enemy/Slime/SmallSlime.tscn" id="3_vsfbu"]
+
+[resource]
+script = ExtResource("1_stats")
+enemy_name = "Small Slime"
+enemy_scene = ExtResource("3_vsfbu")
+ai = ExtResource("2_ai")
+max_health = 20
+art = ExtResource("3_art")
+metadata/_custom_type_script = "uid://dyhlscpnv4y2a"

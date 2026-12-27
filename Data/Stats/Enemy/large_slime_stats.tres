@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://boyppuvx65grr"]
+
+[ext_resource type="Script" uid="uid://dyhlscpnv4y2a" path="res://Script/Entity/Stats/EnemyStats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Entity/Enemy/Slime/SlimeAI.tscn" id="2_ai"]
+[ext_resource type="PackedScene" uid="uid://dmik8gjbodgla" path="res://Scene/Components/Entity/Enemy/Slime/LargeSlime.tscn" id="3_7ojry"]
+[ext_resource type="Texture2D" uid="uid://dh2swreppf1fk" path="res://Resources/Entity/Enemy/Slimes.jpg" id="3_art"]
+
+[resource]
+script = ExtResource("1_stats")
+enemy_name = "Slime"
+enemy_scene = ExtResource("3_7ojry")
+ai = ExtResource("2_ai")
+max_health = 45
+art = ExtResource("3_art")
+metadata/_custom_type_script = "uid://dyhlscpnv4y2a"

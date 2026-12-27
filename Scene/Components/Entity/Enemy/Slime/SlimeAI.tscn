@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bh60cpy5uy2yt" path="res://Script/Entity/Enemy/enemy_action_picker.gd" id="1_picker"]
+[ext_resource type="Script" path="res://Script/Entity/Enemy/Action/enemy_split_action.gd" id="2_split"]
+[ext_resource type="Script" uid="uid://cy6rkfoqhnhgi" path="res://Script/Entity/Enemy/Action/enemy_attack.gd" id="3_attack"]
+[ext_resource type="Script" path="res://Script/Entity/Enemy/Action/enemy_apply_status_action.gd" id="4_apply_status"]
+[ext_resource type="Script" uid="uid://cpwqtekw0l7s1" path="res://Script/Entity/Enemy/Action/enemy_block.gd" id="5_block"]
+[ext_resource type="Resource" path="res://Data/Stats/Enemy/small_slime_stats.tres" id="6_small_slime_stats"]
+[ext_resource type="Resource" uid="uid://c4rmcy0ifxkx2" path="res://Data/Status/weakened_status.tres" id="7_weakened_status"]
+[ext_resource type="Resource" path="res://Script/Entity/Enemy/Intent/splitIntent.tres" id="8_split_intent"]
+[ext_resource type="Resource" uid="uid://cruxt8ofgn1eq" path="res://Script/Entity/Enemy/Intent/attackIntent.tres" id="9_attack_intent"]
+[ext_resource type="Resource" path="res://Script/Entity/Enemy/Intent/weakenIntent.tres" id="10_weaken_intent"]
+[ext_resource type="Resource" uid="uid://t17ikvgvlyfs" path="res://Script/Entity/Enemy/Intent/blockIntent.tres" id="11_block_intent"]
+
+[node name="SlimeAI" type="Node"]
+script = ExtResource("1_picker")
+
+[node name="SplitAction" type="Node" parent="."]
+script = ExtResource("2_split")
+spawn_stats = ExtResource("6_small_slime_stats")
+hp_threshold_percent = 50.0
+spawn_offset_x = 65.0
+intent = ExtResource("8_split_intent")
+
+[node name="AttackAction" type="Node" parent="."]
+script = ExtResource("3_attack")
+damage = 8
+intent = ExtResource("9_attack_intent")
+weight = 2.0
+
+[node name="WeakenAction" type="Node" parent="."]
+script = ExtResource("4_apply_status")
+status_data = ExtResource("7_weakened_status")
+stacks = 2
+intent = ExtResource("10_weaken_intent")
+weight = 1.5
+
+[node name="BlockAction" type="Node" parent="."]
+script = ExtResource("5_block")
+block_amount = 6
+intent = ExtResource("11_block_intent")
+weight = 1.0

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ch808l5k1fa84"]
+
+[ext_resource type="Script" uid="uid://bh60cpy5uy2yt" path="res://Script/Entity/Enemy/enemy_action_picker.gd" id="1_picker"]
+[ext_resource type="Script" uid="uid://cy6rkfoqhnhgi" path="res://Script/Entity/Enemy/Action/enemy_attack.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://cpwqtekw0l7s1" path="res://Script/Entity/Enemy/Action/enemy_block.gd" id="3_block"]
+[ext_resource type="Resource" uid="uid://cruxt8ofgn1eq" path="res://Script/Entity/Enemy/Intent/attackIntent.tres" id="4_attack_intent"]
+[ext_resource type="Resource" uid="uid://t17ikvgvlyfs" path="res://Script/Entity/Enemy/Intent/blockIntent.tres" id="5_block_intent"]
+
+[node name="SmallSlimeAI" type="Node" unique_id=1223440672]
+script = ExtResource("1_picker")
+
+[node name="EnemyAttack" type="Node" parent="." unique_id=1972770619]
+script = ExtResource("2_attack")
+damage = 5
+intent = ExtResource("4_attack_intent")
+weight = 2.0
+
+[node name="EnemyBlock" type="Node" parent="." unique_id=1283563550]
+script = ExtResource("3_block")
+block_amount = 4
+intent = ExtResource("5_block_intent")
