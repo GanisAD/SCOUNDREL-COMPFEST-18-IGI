@@ -163,7 +163,13 @@ func _generate_from_segment_manager(max_floor: int, rng: RandomNumberGenerator =
 		for _s in range(ROOMS_PER_FLOOR):
 			var chosen_data: RoomData = segment_manager.roll_room_for_floor(floor_num, rng)
 			if chosen_data != null:
-				floor_rooms.append(RoomInstance.new(chosen_data))
+				var chosen_encounter: EncounterData = null
+				var chosen_item: ItemData = null
+				if chosen_data.room_type == RoomType.Type.CLUB:
+					chosen_encounter = segment_manager.roll_encounter_for_floor(floor_num, rng)
+				elif chosen_data.room_type in [RoomType.Type.DIAMOND, RoomType.Type.HEART, RoomType.Type.SPADE]:
+					chosen_item = segment_manager.roll_item_for_floor(floor_num, chosen_data.room_type, rng)
+				floor_rooms.append(RoomInstance.new(chosen_data, chosen_encounter, chosen_item))
 			else:
 				# Fallback per-lantai jika lantai tidak tercakup atau segmen kosong
 				floor_rooms = _create_fallback_floor_rooms()
