@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://ctyv7o3p8ytxn"]
 
 [ext_resource type="Script" uid="uid://dyhlscpnv4y2a" path="res://Script/Entity/Stats/EnemyStats.gd" id="1_adojp"]
-[ext_resource type="PackedScene" uid="uid://bd0c0qdwlfgu1" path="res://Scene/Components/Entity/Enemy/GolemAI.tscn" id="2_golem_ai"]
+[ext_resource type="PackedScene" uid="uid://bd0c0qdwlfgu1" path="res://Scene/Components/Entity/Enemy/Golem/GolemAI.tscn" id="2_golem_ai"]
 [ext_resource type="Texture2D" uid="uid://dk4r4yjjso47s" path="res://Resources/Entity/Enemy/golem.png" id="2_yge4l"]
-[ext_resource type="PackedScene" uid="uid://cef83s858hvpf" path="res://Scene/Components/Entity/Enemy/Golem.tscn" id="4_golem_scene"]
+[ext_resource type="PackedScene" uid="uid://cef83s858hvpf" path="res://Scene/Components/Entity/Enemy/Golem/Golem.tscn" id="4_golem_scene"]
 
 [resource]
 script = ExtResource("1_adojp")

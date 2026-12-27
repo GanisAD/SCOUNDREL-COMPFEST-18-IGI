@@ -12,6 +12,10 @@ static func calculate(ctx: DamageContext) -> int:
 	if ctx == null:
 		return 0
 
+	# === FASE DAMAGE TYPE ===
+	if ctx.damage_type != null:
+		ctx.damage_type.apply_modifier(ctx)
+
 	# === FASE PENYERANG (ATTACKER) ===
 	if ctx.attacker_stats and ctx.attacker_stats.has_method("apply_outgoing_damage_modifiers"):
 		ctx.attacker_stats.apply_outgoing_damage_modifiers(ctx)

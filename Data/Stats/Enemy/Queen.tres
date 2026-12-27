@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dyhlscpnv4y2a" path="res://Script/Entity/Stats/EnemyStats.gd" id="1_76vnl"]
 [ext_resource type="Texture2D" uid="uid://fofxc1od4j6k" path="res://Resources/Entity/Enemy/Queen.png" id="1_bq3av"]
-[ext_resource type="PackedScene" uid="uid://dy2fwsme4w6ps" path="res://Scene/Components/Entity/Enemy/queen.tscn" id="2_fryiv"]
-[ext_resource type="PackedScene" uid="uid://bepe507jhhyto" path="res://Scene/Components/Entity/Enemy/QueenAI.tscn" id="3_queen_ai"]
+[ext_resource type="PackedScene" uid="uid://dy2fwsme4w6ps" path="res://Scene/Components/Entity/Enemy/Queen/queen.tscn" id="2_fryiv"]
+[ext_resource type="PackedScene" uid="uid://bepe507jhhyto" path="res://Scene/Components/Entity/Enemy/Queen/QueenAI.tscn" id="3_queen_ai"]
 
 [resource]
 script = ExtResource("1_76vnl")

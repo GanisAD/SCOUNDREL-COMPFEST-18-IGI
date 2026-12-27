@@ -10,13 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://bb2u7qyv8sg0j" path="res://Resources/Entity/Enemy/Skeleton-Sprites/7.png" id="9_p14rg"]
 [ext_resource type="Texture2D" uid="uid://4loxwjjn8k26" path="res://Resources/Entity/Enemy/Skeleton-Sprites/8.png" id="10_b7n0u"]
 [ext_resource type="Texture2D" uid="uid://b721ihun0ufb4" path="res://Resources/Entity/Enemy/Skeleton-Sprites/9.png" id="11_lh0ra"]
-[ext_resource type="Script" uid="uid://bh60cpy5uy2yt" path="res://Script/Entity/Enemy/enemy_action_picker.gd" id="12_ayxb1"]
-[ext_resource type="Script" uid="uid://cy6rkfoqhnhgi" path="res://Script/Entity/Enemy/Action/enemy_attack.gd" id="13_1xqxk"]
-[ext_resource type="Resource" uid="uid://cruxt8ofgn1eq" path="res://Script/Entity/Enemy/Intent/attackIntent.tres" id="14_qpvyo"]
-[ext_resource type="Script" uid="uid://cpwqtekw0l7s1" path="res://Script/Entity/Enemy/Action/enemy_block.gd" id="15_block"]
-[ext_resource type="Resource" uid="uid://t17ikvgvlyfs" path="res://Script/Entity/Enemy/Intent/blockIntent.tres" id="16_m4gqk"]
-[ext_resource type="Script" uid="uid://i08bkieiqxwq" path="res://Script/Entity/Enemy/Action/enemy_strenght_buff.gd" id="17_7rs3b"]
-[ext_resource type="Resource" uid="uid://clkwesslalr20" path="res://Script/Entity/Enemy/Intent/strenghtIntent.tres" id="18_w2qd8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg0st"]
 size = Vector2(13.932101, 24.969898)
@@ -75,19 +68,3 @@ shape = SubResource("RectangleShape2D_xg0st")
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_xg0st")
 animation = &"idle"
-
-[node name="EnemyActionPicker" type="Node" parent="." index="5" unique_id=967924178]
-script = ExtResource("12_ayxb1")
-
-[node name="EnemyAttack" type="Node" parent="EnemyActionPicker" index="0" unique_id=225846787]
-script = ExtResource("13_1xqxk")
-intent = ExtResource("14_qpvyo")
-
-[node name="EnemyBlock" type="Node" parent="EnemyActionPicker" index="1" unique_id=193863620]
-script = ExtResource("15_block")
-intent = ExtResource("16_m4gqk")
-
-[node name="EnemyStrenghtEffect" type="Node" parent="EnemyActionPicker" index="2" unique_id=721828034]
-script = ExtResource("17_7rs3b")
-strength_amount = 4
-intent = ExtResource("18_w2qd8")

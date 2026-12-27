@@ -1,0 +1,367 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/room_segment_manager.gd" id="1_rsm"]
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/floor_segment.gd" id="2_fs"]
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/segment_room_entry.gd" id="3_sre"]
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/segment_encounter_entry.gd" id="4_see"]
+[ext_resource type="Script" path="res://Script/Exploration/Segmentation/segment_item_entry.gd" id="5_sie"]
+[ext_resource type="Resource" uid="uid://q4y4jmlebogg" path="res://Data/Room/club.tres" id="6_club"]
+[ext_resource type="Resource" uid="uid://q08ausaafx2d" path="res://Data/Room/diamond.tres" id="7_diamond"]
+[ext_resource type="Resource" uid="uid://dry13tqv688s4" path="res://Data/Room/heart.tres" id="8_heart"]
+[ext_resource type="Resource" uid="uid://cr3mpd5fo4uc4" path="res://Data/Room/spade.tres" id="9_spade"]
+[ext_resource type="Resource" uid="uid://dr32snvf8fvt6" path="res://Data/Encounter/skeleten_encounter.tres" id="10_skel1"]
+[ext_resource type="Resource" uid="uid://ubx3yoh340wt" path="res://Data/Encounter/multiple_skeleton_2.tres" id="11_skel2"]
+[ext_resource type="Resource" uid="uid://b465m8dlbsh0q" path="res://Data/Encounter/golem_encounter.tres" id="12_golem"]
+[ext_resource type="Resource" uid="uid://bd1sj878yq8y" path="res://Data/Weapon/WoodenClub/wooden_club.tres" id="13_club_w"]
+[ext_resource type="Resource" uid="uid://b8o7qpf7f6xw4" path="res://Data/Weapon/GuardSword/guard_sword.tres" id="14_sword_w"]
+[ext_resource type="Resource" uid="uid://dyxfj7cqhf0t1" path="res://Data/Weapon/Scythe/scythe.tres" id="15_scythe_w"]
+[ext_resource type="Resource" uid="uid://bq707ul7s1okx" path="res://Data/Potion/heal_potion.tres" id="16_heal_p"]
+[ext_resource type="Resource" uid="uid://ds48273i66y4o" path="res://Data/Potion/block_potion.tres" id="17_block_p"]
+[ext_resource type="Resource" uid="uid://br3sxs1gb8cc5" path="res://Data/Debuff/blood_pact.tres" id="18_blood_d"]
+
+[node name="RoomSegmentManager" type="Node"]
+script = ExtResource("1_rsm")
+
+[node name="Tier_1_Early" type="Node" parent="." node_paths=PackedStringArray("room_weights_node", "encounter_weights_node", "item_weights_node")]
+script = ExtResource("2_fs")
+segment_name = "Early Floors"
+min_floor = 1
+max_floor = 4
+room_weights_node = NodePath("RoomWeights")
+encounter_weights_node = NodePath("EncounterWeights")
+item_weights_node = NodePath("ItemWeights")
+
+[node name="RoomWeights" type="Node" parent="Tier_1_Early"]
+
+[node name="ClubEntry" type="Node" parent="Tier_1_Early/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_club")
+weight = 1.0
+
+[node name="DiamondEntry" type="Node" parent="Tier_1_Early/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_diamond")
+weight = 2.0
+
+[node name="HeartEntry" type="Node" parent="Tier_1_Early/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("8_heart")
+weight = 2.0
+
+[node name="SpadeEntry" type="Node" parent="Tier_1_Early/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("9_spade")
+weight = 1.0
+
+[node name="EncounterWeights" type="Node" parent="Tier_1_Early"]
+
+[node name="SkeletonEntry" type="Node" parent="Tier_1_Early/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("10_skel1")
+weight = 3.0
+
+[node name="DoubleSkeletonEntry" type="Node" parent="Tier_1_Early/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("11_skel2")
+weight = 1.0
+
+[node name="GolemEntry" type="Node" parent="Tier_1_Early/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("12_golem")
+weight = 0.0
+
+[node name="ItemWeights" type="Node" parent="Tier_1_Early"]
+
+[node name="WoodenClubEntry" type="Node" parent="Tier_1_Early/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("13_club_w")
+room_type = 0
+weight = 3.0
+
+[node name="GuardSwordEntry" type="Node" parent="Tier_1_Early/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("14_sword_w")
+room_type = 0
+weight = 1.5
+
+[node name="ScytheEntry" type="Node" parent="Tier_1_Early/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("15_scythe_w")
+room_type = 0
+weight = 0.5
+
+[node name="HealPotionEntry" type="Node" parent="Tier_1_Early/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("16_heal_p")
+room_type = 1
+weight = 2.0
+
+[node name="BlockPotionEntry" type="Node" parent="Tier_1_Early/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("17_block_p")
+room_type = 1
+weight = 1.5
+
+[node name="BloodPactEntry" type="Node" parent="Tier_1_Early/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("18_blood_d")
+room_type = 3
+weight = 1.0
+
+[node name="Tier_2_Mid" type="Node" parent="." node_paths=PackedStringArray("room_weights_node", "encounter_weights_node", "item_weights_node")]
+script = ExtResource("2_fs")
+segment_name = "Mid Floors"
+min_floor = 5
+max_floor = 8
+room_weights_node = NodePath("RoomWeights")
+encounter_weights_node = NodePath("EncounterWeights")
+item_weights_node = NodePath("ItemWeights")
+
+[node name="RoomWeights" type="Node" parent="Tier_2_Mid"]
+
+[node name="ClubEntry" type="Node" parent="Tier_2_Mid/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_club")
+weight = 2.0
+
+[node name="DiamondEntry" type="Node" parent="Tier_2_Mid/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_diamond")
+weight = 1.5
+
+[node name="HeartEntry" type="Node" parent="Tier_2_Mid/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("8_heart")
+weight = 1.5
+
+[node name="SpadeEntry" type="Node" parent="Tier_2_Mid/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("9_spade")
+weight = 1.0
+
+[node name="EncounterWeights" type="Node" parent="Tier_2_Mid"]
+
+[node name="SkeletonEntry" type="Node" parent="Tier_2_Mid/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("10_skel1")
+weight = 1.5
+
+[node name="DoubleSkeletonEntry" type="Node" parent="Tier_2_Mid/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("11_skel2")
+weight = 2.0
+
+[node name="GolemEntry" type="Node" parent="Tier_2_Mid/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("12_golem")
+weight = 1.0
+
+[node name="ItemWeights" type="Node" parent="Tier_2_Mid"]
+
+[node name="WoodenClubEntry" type="Node" parent="Tier_2_Mid/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("13_club_w")
+room_type = 0
+weight = 1.5
+
+[node name="GuardSwordEntry" type="Node" parent="Tier_2_Mid/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("14_sword_w")
+room_type = 0
+weight = 2.0
+
+[node name="ScytheEntry" type="Node" parent="Tier_2_Mid/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("15_scythe_w")
+room_type = 0
+weight = 1.5
+
+[node name="HealPotionEntry" type="Node" parent="Tier_2_Mid/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("16_heal_p")
+room_type = 1
+weight = 1.5
+
+[node name="BlockPotionEntry" type="Node" parent="Tier_2_Mid/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("17_block_p")
+room_type = 1
+weight = 2.0
+
+[node name="BloodPactEntry" type="Node" parent="Tier_2_Mid/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("18_blood_d")
+room_type = 3
+weight = 1.0
+
+[node name="Tier_3_Late" type="Node" parent="." node_paths=PackedStringArray("room_weights_node", "encounter_weights_node", "item_weights_node")]
+script = ExtResource("2_fs")
+segment_name = "Late Floors"
+min_floor = 9
+max_floor = 12
+room_weights_node = NodePath("RoomWeights")
+encounter_weights_node = NodePath("EncounterWeights")
+item_weights_node = NodePath("ItemWeights")
+
+[node name="RoomWeights" type="Node" parent="Tier_3_Late"]
+
+[node name="ClubEntry" type="Node" parent="Tier_3_Late/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_club")
+weight = 2.5
+
+[node name="DiamondEntry" type="Node" parent="Tier_3_Late/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_diamond")
+weight = 1.0
+
+[node name="HeartEntry" type="Node" parent="Tier_3_Late/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("8_heart")
+weight = 1.0
+
+[node name="SpadeEntry" type="Node" parent="Tier_3_Late/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("9_spade")
+weight = 1.5
+
+[node name="EncounterWeights" type="Node" parent="Tier_3_Late"]
+
+[node name="SkeletonEntry" type="Node" parent="Tier_3_Late/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("10_skel1")
+weight = 0.5
+
+[node name="DoubleSkeletonEntry" type="Node" parent="Tier_3_Late/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("11_skel2")
+weight = 2.0
+
+[node name="GolemEntry" type="Node" parent="Tier_3_Late/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("12_golem")
+weight = 2.0
+
+[node name="ItemWeights" type="Node" parent="Tier_3_Late"]
+
+[node name="WoodenClubEntry" type="Node" parent="Tier_3_Late/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("13_club_w")
+room_type = 0
+weight = 0.5
+
+[node name="GuardSwordEntry" type="Node" parent="Tier_3_Late/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("14_sword_w")
+room_type = 0
+weight = 1.5
+
+[node name="ScytheEntry" type="Node" parent="Tier_3_Late/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("15_scythe_w")
+room_type = 0
+weight = 2.5
+
+[node name="HealPotionEntry" type="Node" parent="Tier_3_Late/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("16_heal_p")
+room_type = 1
+weight = 2.0
+
+[node name="BlockPotionEntry" type="Node" parent="Tier_3_Late/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("17_block_p")
+room_type = 1
+weight = 2.0
+
+[node name="BloodPactEntry" type="Node" parent="Tier_3_Late/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("18_blood_d")
+room_type = 3
+weight = 1.0
+
+[node name="Tier_4_Peak" type="Node" parent="." node_paths=PackedStringArray("room_weights_node", "encounter_weights_node", "item_weights_node")]
+script = ExtResource("2_fs")
+segment_name = "Peak Floor"
+min_floor = 13
+max_floor = 13
+room_weights_node = NodePath("RoomWeights")
+encounter_weights_node = NodePath("EncounterWeights")
+item_weights_node = NodePath("ItemWeights")
+
+[node name="RoomWeights" type="Node" parent="Tier_4_Peak"]
+
+[node name="ClubEntry" type="Node" parent="Tier_4_Peak/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("6_club")
+weight = 3.0
+
+[node name="DiamondEntry" type="Node" parent="Tier_4_Peak/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("7_diamond")
+weight = 0.5
+
+[node name="HeartEntry" type="Node" parent="Tier_4_Peak/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("8_heart")
+weight = 1.0
+
+[node name="SpadeEntry" type="Node" parent="Tier_4_Peak/RoomWeights"]
+script = ExtResource("3_sre")
+room_data = ExtResource("9_spade")
+weight = 1.5
+
+[node name="EncounterWeights" type="Node" parent="Tier_4_Peak"]
+
+[node name="SkeletonEntry" type="Node" parent="Tier_4_Peak/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("10_skel1")
+weight = 0.0
+
+[node name="DoubleSkeletonEntry" type="Node" parent="Tier_4_Peak/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("11_skel2")
+weight = 1.5
+
+[node name="GolemEntry" type="Node" parent="Tier_4_Peak/EncounterWeights"]
+script = ExtResource("4_see")
+encounter_data = ExtResource("12_golem")
+weight = 3.0
+
+[node name="ItemWeights" type="Node" parent="Tier_4_Peak"]
+
+[node name="WoodenClubEntry" type="Node" parent="Tier_4_Peak/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("13_club_w")
+room_type = 0
+weight = 0.0
+
+[node name="GuardSwordEntry" type="Node" parent="Tier_4_Peak/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("14_sword_w")
+room_type = 0
+weight = 1.0
+
+[node name="ScytheEntry" type="Node" parent="Tier_4_Peak/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("15_scythe_w")
+room_type = 0
+weight = 3.0
+
+[node name="HealPotionEntry" type="Node" parent="Tier_4_Peak/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("16_heal_p")
+room_type = 1
+weight = 2.0
+
+[node name="BlockPotionEntry" type="Node" parent="Tier_4_Peak/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("17_block_p")
+room_type = 1
+weight = 2.0
+
+[node name="BloodPactEntry" type="Node" parent="Tier_4_Peak/ItemWeights"]
+script = ExtResource("5_sie")
+item_data = ExtResource("18_blood_d")
+room_type = 3
+weight = 1.0

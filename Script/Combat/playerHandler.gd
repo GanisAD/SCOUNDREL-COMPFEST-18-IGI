@@ -86,19 +86,19 @@ func start_turn() -> void:
 	# Menarik kartu secara berkala sesuai dengan jumlah kartu per turn milik karakter 
 	draw_cards(character_stats.cards_per_turn) 
 
-func take_damage(amount: int, bleeding_bonus: int = 0) -> void:
+func take_damage(amount: int, bleeding_bonus: int = 0, pierce_ratio: float = 0.0) -> void:
 	if not character_stats or character_stats.health <= 0:
 		return
 
 	var block_before: int = character_stats.block
 	# Lemparkan kalkulasi matematika damage ke resource stats
-	character_stats.take_damage(amount)
-	if block_before > 0 and amount > 0:
+	character_stats.take_damage(amount, pierce_ratio)
+	var blocked_amount: int = maxi(0, block_before - character_stats.block)
+	if blocked_amount > 0:
 		if character_stats.block <= 0:
 			Events.shield_broken.emit(self)
 		else:
 			Events.shield_hit.emit(self)
-	var blocked_amount: int = mini(block_before, amount)
 	spawn_damage_text(amount, bleeding_bonus, blocked_amount)
 	
 	# Di sini tempat terbaik untuk memicu efek 1st-person feedback!

@@ -218,18 +218,18 @@ func _on_area_exited(area: Area2D) -> void:
 
 # --- LOGIKA DAMAGE & GAMEPLAY ---
 
-func take_damage(amount: int, bleeding_bonus: int = 0) -> void:
+func take_damage(amount: int, bleeding_bonus: int = 0, pierce_ratio: float = 0.0) -> void:
 	if not stats:
 		return
 
 	var block_before: int = stats.block
-	stats.take_damage(amount)
-	if block_before > 0 and amount > 0:
+	stats.take_damage(amount, pierce_ratio)
+	var blocked_amount: int = maxi(0, block_before - stats.block)
+	if blocked_amount > 0:
 		if stats.block <= 0:
 			Events.shield_broken.emit(self)
 		else:
 			Events.shield_hit.emit(self)
-	var blocked_amount: int = mini(block_before, amount)
 	spawn_damage_text(amount, bleeding_bonus, blocked_amount)
 	_play_hit_effect()
 	
