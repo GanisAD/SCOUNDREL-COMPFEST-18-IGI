@@ -48,3 +48,19 @@ func roll_room_for_floor(floor_num: int, rng: RandomNumberGenerator = null) -> R
 		push_warning("RoomSegmentManager: Tidak ada FloorSegment yang mencakup lantai %d!" % floor_num)
 		return null
 	return seg.pick_random_room(rng)
+
+
+func roll_encounter_for_floor(floor_num: int, rng: RandomNumberGenerator = null) -> EncounterData:
+	var seg: FloorSegment = get_segment_for_floor(floor_num)
+	if seg == null:
+		push_warning("RoomSegmentManager: Tidak ada FloorSegment yang mencakup lantai %d untuk encounter!" % floor_num)
+		return null
+	return seg.pick_random_encounter(rng)
+
+
+func roll_item_for_floor(floor_num: int, room_type: RoomType.Type, rng: RandomNumberGenerator = null) -> ItemData:
+	var seg: FloorSegment = get_segment_for_floor(floor_num)
+	if seg == null:
+		push_warning("RoomSegmentManager: Tidak ada FloorSegment yang mencakup lantai %d untuk item!" % floor_num)
+		return null
+	return seg.pick_random_item(room_type, rng)
