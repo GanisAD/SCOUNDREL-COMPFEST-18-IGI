@@ -104,7 +104,7 @@ func start_enemy_turn() -> void:
 						enemy.died.emit()
 						enemy.queue_free()
 						continue
-			await enemy.do_turn()
+			await _execute_enemy_turn(enemy)
 			if is_instance_valid(enemy) and enemy.stats:
 				var end_dot_damage := enemy.stats.tick_statuses(StatusData.TriggerTiming.TURN_END)
 				if end_dot_damage > 0:
@@ -118,6 +118,33 @@ func start_enemy_turn() -> void:
 			await get_tree().create_timer(0.4).timeout
 	
 	enemy_turn_ended.emit()
+
+func _execute_enemy_turn(enemy: Enemy) -> void:
+	if not is_instance_valid(enemy) or not enemy.enemy_action_picker or not enemy.current_action:
+		return
+
+	var action: EnemyAction = enemy.current_action
+	var flags := { "action_done": false }
+	var failsafe_timer := get_tree().create_timer(3.0)
+
+	# Hubungkan sinyal selesai di sisi EnemyHandler agar tidak bergantung pada lifetime node musuh
+	action.enemy_action_completed.connect(func():
+		flags["action_done"] = true
+	, CONNECT_ONE_SHOT)
+
+	enemy.do_turn()
+
+	while not flags["action_done"]:
+		if not is_instance_valid(enemy) or not enemy.is_inside_tree():
+			break
+		await get_tree().process_frame
+		if failsafe_timer.time_left <= 0.0:
+			var enemy_label: String = enemy.stats.enemy_name if is_instance_valid(enemy) and enemy.stats else "unknown"
+			print("WARNING: Aksi musuh ", enemy_label, " macet! Failsafe dipicu.")
+			break
+
+	if is_instance_valid(enemy):
+		enemy.finish_turn()
 
 # --- 4. UTILITY & CLEANUP ---
 

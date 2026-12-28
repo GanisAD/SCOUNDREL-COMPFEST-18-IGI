@@ -13,6 +13,7 @@ config_version=5
 config/name="ALTAR-52"
 run/main_scene="uid://bgg7byukockt8"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/image="uid://hl1yfl0a8k40"
 config/icon="uid://hl1yfl0a8k40"
 
 [audio]
