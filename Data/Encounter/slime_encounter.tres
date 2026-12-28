@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://cjcd2ntn280du"]
+
+[ext_resource type="Script" uid="uid://dyhlscpnv4y2a" path="res://Script/Entity/Stats/EnemyStats.gd" id="1_i7lfy"]
+[ext_resource type="Resource" uid="uid://boyppuvx65grr" path="res://Data/Stats/Enemy/large_slime_stats.tres" id="2_bb1ei"]
+[ext_resource type="Script" uid="uid://biae4bxkhr8kd" path="res://Script/Exploration/encounter_data.gd" id="3_wavqy"]
+
+[resource]
+script = ExtResource("3_wavqy")
+encounter_name = "A slime encounter"
+enemies = Array[ExtResource("1_i7lfy")]([ExtResource("2_bb1ei")])
+metadata/_custom_type_script = "uid://biae4bxkhr8kd"

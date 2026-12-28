@@ -302,30 +302,9 @@ func do_turn() -> void:
 	
 	turns_taken += 1
 	var target_player = _get_player_node()
-	
-	# --- MEKANISME FAILSAFE MENGGUNAKAN REFERENCE ---
-	# Menggunakan Dictionary agar lambda bisa memodifikasi nilainya secara eksternal
-	var flags = { "action_done": false }
-	var failsafe_timer = get_tree().create_timer(3.0)
-	
-	# Hubungkan sinyal selesai yang asli ke lambda (one-shot agar tidak menumpuk antar turn)
-	current_action.enemy_action_completed.connect(func():
-		flags["action_done"] = true
-	, CONNECT_ONE_SHOT)
-	
-	# Eksekusi aksi musuh
 	current_action.perform_action(self, target_player)
-	
-	# Tunggu mana yang lebih cepat: Aksi selesai secara normal, ATAU waktu failsafe habis
-	while not flags["action_done"]:
-		if not is_instance_valid(self) or not is_inside_tree():
-			return
-		await get_tree().process_frame
-		if failsafe_timer.time_left <= 0:
-			print("WARNING: Aksi musuh ", stats.enemy_name if stats else name, " macet! Failsafe dipicu.")
-			break
-	
-	# --- PEMBERSIHAN ---
+
+func finish_turn() -> void:
 	current_action = null
 	if intent_ui:
 		intent_ui.hide()
