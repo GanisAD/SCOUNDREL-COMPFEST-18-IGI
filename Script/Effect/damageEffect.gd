@@ -42,7 +42,7 @@ func execute(targets: Array[Node], player: Node) -> void:
 			hit_any = true
 			var bleeding_bonus: int = 0
 			if receiver_stats and receiver_stats.has_method("get_status_stacks"):
-				bleeding_bonus = receiver_stats.get_status_stacks(&"bleeding")
+				bleeding_bonus = BleedingStatusData.calculate_bonus(receiver_stats.get_status_stacks(&"bleeding"), tree)
 
 			var ctx := DamageContext.new(amount, attacker_stats, receiver_stats)
 			ctx.damage_type = damage_type
